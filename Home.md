@@ -3,3 +3,4 @@ Esta es la pagina principal de la wiki de Bookalo Backend. Bookalo es una aplica
 ## Contenido
 
 * [Documentación de la API REST](https://github.com/unizar-30226-2019-08/Backend/wiki/Documentaci%C3%B3n-API)
+* [Estructura de ficheros del servidor](https://github.com/unizar-30226-2019-08/Backend/wiki/Estructura-de-ficheros)
