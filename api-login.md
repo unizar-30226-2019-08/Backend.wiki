@@ -25,7 +25,7 @@ Se devolverá ademas un diccionario de datos JSON con la siguiente apariencia:
 {
     "uid":"uid_del_usuario_generado_por_firebase",
     "nombre":"nombre_del_usuario_dado_por_firebase_o_cogido_del_email",
-    "ciudad":"ciudad_en_la_que_se_registro_o_reside_el_usuario",
+    "ciudad":"ciudad_en_la_que_se_registró_o_reside_el_usuario",
     "conectado":true o false //dependiendo si el usuario se ha conectado en los últimos 5 minutos
 }
 ```
@@ -36,7 +36,7 @@ Se devolverá ademas un diccionario de datos JSON con la siguiente apariencia:
 {
     "uid":"uid_del_usuario_generado_por_firebase",
     "nombre":"nombre_del_usuario_dado_por_firebase_o_cogido_del_email",
-    "ciudad":"ciudad_en_la_que_se_registro_o_reside_el_usuario",
+    "ciudad":"ciudad_en_la_que_se_registró_o_reside_el_usuario",
     "conectado":true o false //dependiendo si el usuario se ha conectado en los últimos 5 minutos
 }
 ```
