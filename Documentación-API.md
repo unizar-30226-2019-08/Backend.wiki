@@ -1,7 +1,7 @@
 # Documentacion de la API REST de Bookalo
 ## Funciones definidas por la API
 
-* api/login
+* [api/login](https://github.com/unizar-30226-2019-08/Backend/wiki/Funcion-de-Login-y-Registro-al-sistema)
 * api/generic_product_view
 * api/get_user_profile
 * api/search_product
