@@ -3,6 +3,9 @@
 ### URL: /api/login
 ###  Método de petición: POST
 
+## Descripción
+Función que permite el inicio de sesión y el registro de usuarios haciendo uso del login social que provee Google a través de Firebase.
+
 ## Parámetros de la petición
 ### Body:
 Clave: 'token', descripción: Token temporal de sesión dado por el servicio de autenticación de Firebase Auth.
