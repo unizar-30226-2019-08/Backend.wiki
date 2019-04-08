@@ -21,11 +21,22 @@ En caso de que el método de petición no sea POST o que no exista la clave 'tok
 ### 200 OK
 En caso de que el usuario ya exista en la base de datos del servidor, y sea un Login.
 Se devolverá ademas un diccionario de datos JSON con la siguiente apariencia:
+```
 {
     "uid":"uid_del_usuario_generado_por_firebase",
     "nombre":"nombre_del_usuario_dado_por_firebase_o_cogido_del_email",
     "ciudad":"ciudad_en_la_que_se_registro_o_reside_el_usuario",
     "conectado":true o false //dependiendo si el usuario se ha conectado en los últimos 5 minutos
 }
+```
 ### 201 CREATED
 En caso de que el usuario no existiera en la base de datos del servidor y haya sido registrado durante la ejecución de la petición.
+Se devolverá ademas un diccionario de datos JSON con la siguiente apariencia:
+```
+{
+    "uid":"uid_del_usuario_generado_por_firebase",
+    "nombre":"nombre_del_usuario_dado_por_firebase_o_cogido_del_email",
+    "ciudad":"ciudad_en_la_que_se_registro_o_reside_el_usuario",
+    "conectado":true o false //dependiendo si el usuario se ha conectado en los últimos 5 minutos
+}
+```
