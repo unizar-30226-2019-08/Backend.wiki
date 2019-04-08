@@ -1,0 +1,1 @@
+Esta es la pagina principal de la wiki de Bookalo Backend. Bookalo es una aplicación para la compra-venta de libros y material educativo para todos los niveles de enseñanza.
