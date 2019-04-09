@@ -11,4 +11,5 @@
 * api/create_report
 * api/create_chat
 * api/delete_product
+* api/like_product
 
