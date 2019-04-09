@@ -8,7 +8,7 @@ Función que permite el inicio de sesión y el registro de usuarios haciendo uso
 
 ## Parámetros de la petición
 ### Body:
-Clave: 'token', descripción: Token temporal de sesión dado por el servicio de autenticación de Firebase Auth.
+- Clave: 'token', descripción: Token temporal de sesión dado por el servicio de autenticación de Firebase Auth.
 
 ## Valores de retorno de la petición
 
