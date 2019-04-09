@@ -6,7 +6,7 @@
 * api/get_user_profile
 * [api/search_product](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-de-b%C3%BAsqueda-de-producto)
 * api/filter_product
-* api/get_user_products
+* [api/get_user_products](https://github.com/unizar-30226-2019-08/Backend/wiki/Funcion-de-obtener-los-productos-del-usuario)
 * api/create_product
 * api/create_report
 * api/create_chat
