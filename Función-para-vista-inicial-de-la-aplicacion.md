@@ -16,7 +16,7 @@ En caso de que el método de petición no sea GET.
 
 ### 200 OK
 En caso de que la petición se haya realizado con éxito.
-Se devolverá ademas un diccionario de datos JSON con la siguiente apariencia:
+Se devolverá ademas un diccionario de datos JSON con la siguiente apariencia por cada producto:
 ```
 {
     "nombre":"nombre del producto", 
