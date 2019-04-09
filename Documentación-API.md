@@ -7,7 +7,7 @@
 * [api/search_product](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-de-b%C3%BAsqueda-de-producto)
 * [api/filter_product](https://github.com/unizar-30226-2019-08/Backend/wiki/Filtrado-de-un-producto)
 * [api/get_user_products](https://github.com/unizar-30226-2019-08/Backend/wiki/Funcion-de-obtener-los-productos-del-usuario)
-* [api/create_product] (https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-de-creaci%C3%B3n-de-producto)
+* [api/create_product](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-de-creaci%C3%B3n-de-producto)
 * api/create_report
 * api/create_chat
 * api/delete_product
