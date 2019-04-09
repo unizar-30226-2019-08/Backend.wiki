@@ -4,7 +4,7 @@
 * [api/login](https://github.com/unizar-30226-2019-08/Backend/wiki/Funcion-de-Login-y-Registro-al-sistema)
 * [api/generic_product_view](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-para-vista-general-de-la-aplicacion)
 * api/get_user_profile
-* api/search_product
+* [api/search_product](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-de-b%C3%BAsqueda-de-producto)
 * api/filter_product
 * api/get_user_products
 * api/create_product
