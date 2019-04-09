@@ -26,7 +26,7 @@ En caso de que la petición no tenga los campos necesarios o no sea una petició
 
 ### 200 OK
 En caso de que todo sea correcto y se logren filtrar adecuadamente los productos.
-Se devolverá ademas un diccionario de datos JSON con la siguiente apariencia:
+Se devolverá ademas un diccionario de datos JSON con la siguiente apariencia por producto (si hay múltiples, será una lista separada por comas de este tipo de objeto JSON):
 ```
 {
     "nombre":"nombre del producto", 
