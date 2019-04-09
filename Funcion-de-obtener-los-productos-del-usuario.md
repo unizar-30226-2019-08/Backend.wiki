@@ -8,7 +8,7 @@ Función que devuelve la lista de productos que está vendiendo el usuario en la
 
 ## Parámetros de la petición
 ### Body:
-Clave: 'token', descripción: Token temporal de sesión dado por el servicio de autenticación de Firebase Auth.
+- Clave: 'token', descripción: Token temporal de sesión dado por el servicio de autenticación de Firebase Auth.
 
 ## Valores de retorno de la petición
 
