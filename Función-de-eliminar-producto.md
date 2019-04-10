@@ -19,5 +19,8 @@ En caso de que no se encuentre el producto identificado con **idProducto** asoci
 ### Error 400
 En caso de que el método de petición no sea POST , que no exista la clave '**token**' en el body de la petición o que no exista el identificador de producto '**idProducto**'
 
+### Error 401
+En caso de que el usuario que ha intentado borrar el producto no sea el mismo que el propietario de dicho producto.
+
 ### 200 OK
 En caso de que exista el usuario asociado al token Firebase **token** y a su vez, exista un producto identificado con **idProducto** asociado a dicho usuario y se haya conseguido eliminar el producto asociado al identificador.
