@@ -1,0 +1,23 @@
+# Función de eliminación de producto
+
+### URL: /api/delete_product
+###  Método de petición: POST
+
+## Descripción
+Método que permite la eliminación de un producto identificado con identificador **idProducto** asociado a un usuario identificado a través del uso de un token de Firebase. 
+
+## Parámetros de la petición
+- Clave: 'idProducto', descripción: identificador numérico asociado a un producto concreto de un usuario concreto
+- Clave: 'token', descripción: Token temporal de sesión dado por el servicio de autenticación de Firebase Auth.
+
+## Valores de retorno de la petición
+
+### Error 404
+En caso de que no se encuentre el producto identificado con **idProducto** asociado al usuario identificado a través del token Firebase **token**.
+
+
+### Error 400
+En caso de que el método de petición no sea POST , que no exista la clave '**token**' en el body de la petición o que no exista el identificador de producto '**idProducto**'
+
+### 200 OK
+En caso de que exista el usuario asociado al token Firebase **token** y a su vez, exista un producto identificado con **idProducto** asociado a dicho usuario y se haya conseguido eliminar el producto asociado al identificador.
