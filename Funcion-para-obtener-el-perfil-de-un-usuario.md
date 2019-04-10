@@ -81,6 +81,6 @@ Se devolverá ademas un diccionario de datos JSON con la siguiente apariencia:
                "contenido_url":"contenido multmedia", 
                "orden_en_producto":"Orden del contenido multimedia dentro del producto"
          }],
-    }],
+    }]
 }
 ```
