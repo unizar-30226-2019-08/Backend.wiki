@@ -12,8 +12,8 @@ Clave: 'busqueda', descripción: Palabras clave introducidas por el usuario para
 
 ## Valores de retorno de la petición
 
-### Error 404
-En caso de que se de un error al recuperarse los productos de la base de datos, o no haya ningún producto.
+### Error 500
+En caso de que se de un error al recuperarse los productos de la base de datos.
 
 ### Error 400
 En caso de que el método de petición no sea GET, o que no exista la clave 'busqueda' en el body de la petición..
