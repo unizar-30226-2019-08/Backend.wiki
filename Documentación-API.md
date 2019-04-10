@@ -2,7 +2,7 @@
 ## Funciones definidas por la API
 
 * [api/login](https://github.com/unizar-30226-2019-08/Backend/wiki/Funcion-de-Login-y-Registro-al-sistema)
-* [api/generic_product_view](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-para-vista-general-de-la-aplicacion)
+* [api/generic_product_view](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-para-vista-inicial-de-la-aplicacion)
 * [api/get_user_profile](https://github.com/unizar-30226-2019-08/Backend/wiki/Funcion-para-obtener-el-perfil-de-un-usuario)
 * [api/search_product](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-de-b%C3%BAsqueda-de-producto)
 * [api/filter_product](https://github.com/unizar-30226-2019-08/Backend/wiki/Filtrado-de-un-producto)
