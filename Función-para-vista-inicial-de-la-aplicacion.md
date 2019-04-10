@@ -8,8 +8,8 @@ Función que devuelve la lista de productos ordenados según los likes que tenga
 
 ## Valores de retorno de la petición
 
-### Error 404
-En caso de que se de un error al recuperarse los productos de la base de datos, o no haya ningún producto.
+### Error 500
+En caso de que se de un error al recuperarse los productos de la base de datos.
 
 ### Error 400
 En caso de que el método de petición no sea GET.
