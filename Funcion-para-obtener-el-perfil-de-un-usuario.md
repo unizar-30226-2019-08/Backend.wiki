@@ -1,0 +1,81 @@
+# Función de obtención del perfil de usuario
+
+### URL: /api/get_user_profile
+###  Método de petición: POST
+
+## Descripción
+Función que devuelve todo el perfil de un usuario, incluyendo sus productos y sus valoraciones.
+
+## Parámetros de la petición
+### Body:
+Clave: 'token', descripción: Token temporal de sesión dado por el servicio de autenticación de Firebase Auth.
+Clave: 'uid', descripción: Uid almacenado en la base de datos del usuario del que se quiere ver el perfil.
+
+## Valores de retorno de la petición
+
+### Error 404
+En caso de que no se encuentre el usuario dentro de la base de datos con el uid recibido.
+
+### Error 401
+En caso de que no se haya podido actualizar la última conexión del usuario.
+
+### Error 400
+En caso de que el método de petición no sea POST o que no exista la clave 'token' o 'uid' en el body de la petición.
+
+### 200 OK
+En caso de que se hayan recuperado los datos del perfil del usuario.
+Se devolverá ademas un diccionario de datos JSON con la siguiente apariencia:
+```
+{
+    "uid":"uid_del_usuario_generado_por_firebase",
+    "nombre":"nombre_del_usuario_dado_por_firebase_o_cogido_del_email",
+    "esta_baneado":"True o False, indica si un usuario ha llegado al limite de reportes y se le prohibe el acceso a la aplicacion", 
+    "usuario_valorado_estrella":"",
+          'estrellas', 
+          'comentario', 
+          'timestamp', 
+          'usuario_que_valora',
+          { 
+                "uid":"uid_del_usuario_generado_por_firebase",
+                "nombre":"nombre_del_usuario_dado_por_firebase_o_cogido_del_email",
+                "ciudad":"ciudad_en_la_que_se_registró_o_reside_el_usuario",
+                "conectado":true o false //dependiendo si el usuario se ha conectado en los últimos 5 minutos
+          }
+          'producto_asociado',
+          {
+                'nombre', 
+                'precio', 
+                'estado_venta', 
+                "contenido_multimedia',
+          }
+    "producto_del_usuario":""
+    [{
+          "nombre":"nombre del producto", 
+          "precio":"precio del producto",
+          "estado_producto":"Estado en el que se encuentra el producto: Nuevo, Semi-nuevo, Usado, Antigüedad, Roto, Desgastado",
+          "estado_venta":"Estado en el que se encuentra la venta: En venta, Reservado, Vendido",
+          "latitud":"Latitud del producto",
+          "longitud":"Longitud del producto",
+          "tipo_envio":"Si el usuario que ha colgado el producto esta dispuestos a enviar a domicilio o no",
+          "descripcion":"Descripcion asociada al producto", 
+          "vendido_por":"Usuario que ha puesto a la venta el producto"
+          {
+                "uid":"uid_del_usuario_generado_por_firebase",
+                "nombre":"nombre_del_usuario_dado_por_firebase_o_cogido_del_email",
+                "ciudad":"ciudad_en_la_que_se_registró_o_reside_el_usuario",
+                "conectado":true o false //dependiendo si el usuario se ha conectado en los últimos 5 minutos
+          },
+          "tiene_tags":"Los tags que tiene el producto"
+          [{
+                "nombre":"Nombre del tag",
+                "es_predeterminado":"True o False //Marca si un tag ha sido creado por los administradores de la aplicación"
+          }],
+         "num_likes":"Likes acumulados por el producto",
+         "contenido_multimedia":"Los contenidos multimedia que tiene el producto"
+         [{
+               "contenido_url":"contenido multmedia", 
+               "orden_en_producto":"Orden del contenido multimedia dentro del producto"
+         }],
+    }],
+}
+```
