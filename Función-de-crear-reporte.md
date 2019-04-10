@@ -22,16 +22,3 @@ En caso de que el método de petición no sea POST, o que no exista la clave 'to
 
 ### 201 CREATED
 En caso de que se haya creado el reporte con éxito.
-Se devolverá ademas un diccionario de datos JSON con la siguiente apariencia:
-```
-{
-    "usuario_reportado":"Usuario que ha sido reportado",
-    {
-            "uid":"uid_del_usuario_generado_por_firebase",
-            "nombre":"nombre_del_usuario_dado_por_firebase_o_cogido_del_email",
-            "ciudad":"ciudad_en_la_que_se_registró_o_reside_el_usuario",
-            "conectado":true o false //dependiendo si el usuario se ha conectado en los últimos 5 minutos,
-    },
-    "causa":"Causa del reporte"
-}
-```
