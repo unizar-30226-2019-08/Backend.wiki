@@ -31,11 +31,11 @@ Se devolverá ademas un diccionario de datos JSON con la siguiente apariencia:
     "uid":"uid_del_usuario_generado_por_firebase",
     "nombre":"nombre_del_usuario_dado_por_firebase_o_cogido_del_email",
     "esta_baneado":"True o False, indica si un usuario ha llegado al limite de reportes y se le prohibe el acceso a la aplicacion", 
-    "usuario_valorado_estrella":"",
-          'estrellas', 
-          'comentario', 
-          'timestamp', 
-          'usuario_que_valora',
+    "usuario_valorado_estrella":"La valoración del usuario realizada por otro usuario tras una venta",
+          "estrellas:"Numero de estrellas que ha recibido", 
+          "comentario":"Comentario de la valoración", 
+          "timestamp":"Fecha y hora de la realización de la valoración", 
+          "usuario_que_valora":"Usuario que ha valorado al otro usuario",
           { 
                 "uid":"uid_del_usuario_generado_por_firebase",
                 "nombre":"nombre_del_usuario_dado_por_firebase_o_cogido_del_email",
@@ -44,15 +44,19 @@ Se devolverá ademas un diccionario de datos JSON con la siguiente apariencia:
           }
           'producto_asociado',
           {
-                'nombre', 
-                'precio', 
-                'estado_venta', 
-                "contenido_multimedia',
-          }
+                "nombre:"Nombre del producto", 
+                "precio":"Precio del producto", 
+                "estado_venta":"Estado en el que se encuentra la venta: En venta, Reservado, Vendido", 
+                "contenido_multimedia":"Los contenidos multimedia que tiene el producto"
+                [{
+                      "contenido_url":"contenido multmedia", 
+                     "orden_en_producto":"Orden del contenido multimedia dentro del producto"
+                }],
+          },
     "producto_del_usuario":""
     [{
-          "nombre":"nombre del producto", 
-          "precio":"precio del producto",
+          "nombre":"Nombre del producto", 
+          "precio":"Precio del producto",
           "estado_producto":"Estado en el que se encuentra el producto: Nuevo, Semi-nuevo, Usado, Antigüedad, Roto, Desgastado",
           "estado_venta":"Estado en el que se encuentra la venta: En venta, Reservado, Vendido",
           "latitud":"Latitud del producto",
