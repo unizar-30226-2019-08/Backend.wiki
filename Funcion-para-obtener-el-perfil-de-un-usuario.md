@@ -9,6 +9,7 @@ Función que devuelve todo el perfil de un usuario, incluyendo sus productos y s
 ## Parámetros de la petición
 ### Body:
 Clave: 'token', descripción: Token temporal de sesión dado por el servicio de autenticación de Firebase Auth.
+
 Clave: 'uid', descripción: Uid almacenado en la base de datos del usuario del que se quiere ver el perfil.
 
 ## Valores de retorno de la petición
