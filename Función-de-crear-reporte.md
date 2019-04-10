@@ -8,9 +8,9 @@ Función que crea un reporte a un usuario determinado de la aplicación.
 
 ## Parámetros de la petición
 ### Body:
-Clave: 'token', descripción: Token temporal de sesión dado por el servicio de autenticación de Firebase Auth.
-Clave: 'uid', descripción: uid del usuario a reportar generado por firebase y almacenado en la base de datos.
-Clave: 'comentario', descripción: Causa del reporte.
+- Clave: 'token', descripción: Token temporal de sesión dado por el servicio de autenticación de Firebase Auth.
+- Clave: 'uid', descripción: uid del usuario a reportar generado por firebase y almacenado en la base de datos.
+- Clave: 'comentario', descripción: Causa del reporte.
 
 ## Valores de retorno de la petición
 
