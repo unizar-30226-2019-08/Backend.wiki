@@ -10,6 +10,6 @@
 * [api/create_product](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-de-creaci%C3%B3n-de-producto)
 * [api/create_report](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-de-crear-reporte)
 * api/create_chat
-* api/delete_product
+* [api/delete_product](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-de-eliminar-producto)
 * [api/like_product](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-me-gusta-producto)
 
