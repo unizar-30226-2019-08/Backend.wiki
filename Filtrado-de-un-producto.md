@@ -15,6 +15,7 @@ Función que permite el filtrado de productos mediante tags, distancia máxima a
 - Clave: 'distancia_maxima', descripción: Distancia máxima en kilómetros con precisión decimal, hasta la cuál el usuario desea filtrar productos (círculo con centro en la posición geográfica del usuario y radio distancia_maxima).
 - Clave: 'precio_minimo', descripción: Precio mínimo a partir del cual desea filtrar el usuario.
 - Clave: 'precio_maximo', descripción: Precio máximo hasta el cual desea filtrar el usuario.
+- Clave: 'calificacion_minima', descripción: Calificacion mínima a partir del cual desea filtrar el usuario.
 
 ## Valores de retorno de la petición
 
