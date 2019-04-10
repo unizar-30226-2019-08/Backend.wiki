@@ -1,0 +1,20 @@
+# Función de creación de chat
+
+### URL: /api/create_chat
+###  Método de petición: POST
+
+## Descripción
+Método que permite la creación de un chat entre dos usuarios registrados para un producto en concreto. Uno de ellos, será identificado a través del uso del token Firebase '**token**' y el otro será identificado por su identificador '**uidUsuario**'. Finalmente, el producto deberá de ser identificado a través de identificador '**idProducto**'.
+
+## Parámetros de la petición
+- Clave: 'idProducto', descripción: identificador numérico asociado a un producto concreto de un usuario concreto.
+- Clave: 'token', descripción: Token temporal de sesión dado por el servicio de autenticación de Firebase Auth que identifica a un usuario concreto.
+- Clave: 'uidUsuario', descripción: Identificador único de usuario en el modelo de datos.
+
+## Valores de retorno de la petición
+
+### Error 400
+En caso de que el método de petición no sea POST , que no exista la clave '**token**' en el body de la petición , que no exista el identificador de producto '**idProducto**' o que no exista el identificador de usuario '**uidUsuario**'
+
+### 200 OK
+En caso de que exista el usuario asociado al token Firebase **token** y a su vez, exista un producto identificado con **idProducto** asociado a dicho usuario y un segundo usuario identificado por **uidUsuario** crea una instancia de chat en la base de datos del sistema
