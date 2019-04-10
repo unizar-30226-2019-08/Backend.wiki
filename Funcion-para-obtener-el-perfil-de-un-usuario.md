@@ -52,7 +52,7 @@ Se devolverá ademas un diccionario de datos JSON con la siguiente apariencia:
                      "orden_en_producto":"Orden del contenido multimedia dentro del producto"
                 }],
           },
-    "producto_del_usuario":""
+    "producto_del_usuario":
     [{
           "nombre":"Nombre del producto", 
           "precio":"Precio del producto",
@@ -69,17 +69,17 @@ Se devolverá ademas un diccionario de datos JSON con la siguiente apariencia:
                 "ciudad":"ciudad_en_la_que_se_registró_o_reside_el_usuario",
                 "conectado":true o false //dependiendo si el usuario se ha conectado en los últimos 5 minutos
           },
-          "tiene_tags":"Los tags que tiene el producto"
+          "tiene_tags":
           [{
                 "nombre":"Nombre del tag",
                 "es_predeterminado":"True o False //Marca si un tag ha sido creado por los administradores de la aplicación"
           }],
          "num_likes":"Likes acumulados por el producto",
-         "contenido_multimedia":"Los contenidos multimedia que tiene el producto"
+         "contenido_multimedia":
          [{
                "contenido_url":"contenido multmedia", 
                "orden_en_producto":"Orden del contenido multimedia dentro del producto"
-         }],
+         }]
     }]
 }
 ```
