@@ -11,5 +11,5 @@
 * api/create_report
 * api/create_chat
 * api/delete_product
-* api/like_product
+* [api/like_product](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-me-gusta-producto)
 
