@@ -24,7 +24,9 @@ En caso de que el método de petición no sea POST y que se trate de una petici�
 
 ### Error durante la verificación.
 En caso de cualquier error durante la verificación se devolverá en el caso de movil una redirección a la página anterior con el siguiente parámetro:
+```
 {'error' : 'Token no recibido'}
+```
 En el caso de web, se devolverá una petición de error descrita anteriormente
 
 ### 200 OK
