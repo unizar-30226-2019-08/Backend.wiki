@@ -27,8 +27,8 @@ Devuelve una respuesta a la página anterior con los siguientes parámetros:
 }
 ```
 
-### El usuario no está loguado.
-Devuelve un render a la página index con los siguientes parámetros.
+### El usuario no está logueado.
+Devuelve un render a la página 'index' con los siguientes parámetros.
 ```
 {
 'loggedin': False,
@@ -36,7 +36,7 @@ Devuelve un render a la página index con los siguientes parámetros.
 }
 ```
 ### A fallado algo durante la ejecución 
-Devuelve un render a la página perfilUsuario con los siguientes parámetros:
+Devuelve un render a la página 'perfilUsuario' con los siguientes parámetros:
 ```
 {
 'loggedin': True, 
@@ -45,65 +45,25 @@ Devuelve un render a la página perfilUsuario con los siguientes parámetros:
 'valoraciones': []
 }
 ```
+### No se ha mandado el parámetro 'uid'
+Devuelve un render a 'perfilusuario' con sus productos favoritos en los siguientes parámetros:
+{'loggedin': True, 
+'informacion_basica' : Devuelve una serialización del usuario que ha realizado la petición. Ver UserProfileSerializer , 
+'productos_favoritos': Devuelve una serialización de los productos favoritos del usuario ver ProductoSerializerList,
+'productos' : Devuelve una serialización de los productos favoritos del usuario. Ver ProductoSerializerList,
+'valoraciones': Devuelve una serialización de las valoraciones de un usuario. ValidacionEstrellaSerializer, 
+'coincidentUser': True 
+}
 
 ### 200 OK
-En caso de que se hayan recuperado los datos del perfil del usuario.
-Se devolverá ademas un diccionario de datos JSON con la siguiente apariencia:
+En caso de que se hayan recuperado los datos del perfil del usuario pasado como parámetro pasado como 'uid'. Devolverá los siguientes datos:
 ```
-{
-    "uid":"uid_del_usuario_generado_por_firebase",
-    "nombre":"nombre_del_usuario_dado_por_firebase_o_cogido_del_email",
-    "esta_baneado":"True o False, indica si un usuario ha llegado al limite de reportes y se le prohibe el acceso a la aplicacion", 
-    "usuario_valorado_estrella":"La valoración del usuario realizada por otro usuario tras una venta",
-          "estrellas:"Numero de estrellas que ha recibido", 
-          "comentario":"Comentario de la valoración", 
-          "timestamp":"Fecha y hora de la realización de la valoración", 
-          "usuario_que_valora":"Usuario que ha valorado al otro usuario",
-          { 
-                "uid":"uid_del_usuario_generado_por_firebase",
-                "nombre":"nombre_del_usuario_dado_por_firebase_o_cogido_del_email",
-                "ciudad":"ciudad_en_la_que_se_registró_o_reside_el_usuario",
-                "conectado":true o false //dependiendo si el usuario se ha conectado en los últimos 5 minutos
-          }
-          'producto_asociado',
-          {
-                "nombre:"Nombre del producto", 
-                "precio":"Precio del producto", 
-                "estado_venta":"Estado en el que se encuentra la venta: En venta, Reservado, Vendido", 
-                "contenido_multimedia":"Los contenidos multimedia que tiene el producto"
-                [{
-                      "contenido_url":"contenido multmedia", 
-                     "orden_en_producto":"Orden del contenido multimedia dentro del producto"
-                }],
-          },
-    "producto_del_usuario":
-    [{
-          "nombre":"Nombre del producto", 
-          "precio":"Precio del producto",
-          "estado_producto":"Estado en el que se encuentra el producto: Nuevo, Semi-nuevo, Usado, Antigüedad, Roto, Desgastado",
-          "estado_venta":"Estado en el que se encuentra la venta: En venta, Reservado, Vendido",
-          "latitud":"Latitud del producto",
-          "longitud":"Longitud del producto",
-          "tipo_envio":"Si el usuario que ha colgado el producto esta dispuestos a enviar a domicilio o no",
-          "descripcion":"Descripcion asociada al producto", 
-          "vendido_por":"Usuario que ha puesto a la venta el producto"
-          {
-                "uid":"uid_del_usuario_generado_por_firebase",
-                "nombre":"nombre_del_usuario_dado_por_firebase_o_cogido_del_email",
-                "ciudad":"ciudad_en_la_que_se_registró_o_reside_el_usuario",
-                "conectado":true o false //dependiendo si el usuario se ha conectado en los últimos 5 minutos
-          },
-          "tiene_tags":
-          [{
-                "nombre":"Nombre del tag",
-                "es_predeterminado":"True o False //Marca si un tag ha sido creado por los administradores de la aplicación"
-          }],
-         "num_likes":"Likes acumulados por el producto",
-         "contenido_multimedia":
-         [{
-               "contenido_url":"contenido multmedia", 
-               "orden_en_producto":"Orden del contenido multimedia dentro del producto"
-         }]
-    }]
+{'loggedin': True, 
+'informacion_basica' : Devuelve una serialización del usuario que ha realizado la petición. Ver UserProfileSerializer , 
+'productos_favoritos': Devuelve una serialización de los productos favoritos del usuario ver ProductoSerializerList,
+'productos' : Devuelve una serialización de los productos favoritos del usuario. Ver ProductoSerializerList,
+'valoraciones': Devuelve una serialización de las valoraciones de un usuario. ValidacionEstrellaSerializer, 
+'coincidentUser': True 
 }
+
 ```
