@@ -14,10 +14,10 @@ Función que permite que el usuario de me gusta a un producto concreto y este se
 ## Valores de retorno de la petición
 
 ### Error 404
-En caso de que no se encuentre el producto indicado por la petición o que el usuario que está realizando la petición no tenga una sesión iniciada en el sistema o no exista.
+En caso de que no se encuentre el producto indicado por la petición o que el usuario que está realizando la petición no tenga una sesión iniciada en el sistema o no exista. En caso de web redirige a la página de inicio.
 
 ### Error 400
-En caso de que el método de petición no sea POST o que no exista alguno de los parámetros necesarios en el body de la petición.
+En caso de que el método de petición no sea POST o que no exista alguno de los parámetros necesarios en el body de la petición. En caso de web redirige a la página de inicio.
 
 ### 200 OK
-En caso de que tanto el producto como el usuario sean correctos y se haya procesado la petición correctamente.
+En caso de que tanto el producto como el usuario sean correctos y se haya procesado la petición correctamente. En caso de web redirige a la página de inicio.
