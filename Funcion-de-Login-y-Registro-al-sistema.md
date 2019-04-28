@@ -1,7 +1,7 @@
 # Función de Login y creación de usuarios mediante login social
 
 ### URL: /api/login
-###  Método de petición: POST
+###  Método de petición: POST,GET
 
 ## Descripción
 Función que permite el inicio de sesión y el registro de usuarios haciendo uso del login social que provee Google a través de Firebase.
@@ -10,14 +10,10 @@ Función que permite el inicio de sesión y el registro de usuarios haciendo uso
 ### Body:
 - Clave: 'token', descripción: Token temporal de sesión dado por el servicio de autenticación de Firebase Auth.
 
-## Hace uso de:
-- Módulo funciones_usuario : usuario_login
-- Módulo serializers : UserSerializer
-
 ## Retorno de la petición
 
 ### Error 401
-En caso de que el usuario este tenga prohibido el uso de su cuenta debido a un baneo por acumulación de reportes.
+En caso de que el usuario este tenga prohibido el uso de su cuenta debido a un bloqueo por acumulación de reportes.
 
 ### Error 400
 En caso de que el método de petición no sea POST y que se trate de una petición de móvil, en caso de web devolverá como respuesta la página anterior.
