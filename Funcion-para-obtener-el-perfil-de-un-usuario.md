@@ -11,16 +11,40 @@ Función que devuelve todo el perfil de un usuario, incluyendo sus productos y s
 - Clave: 'token', descripción: Token temporal de sesión dado por el servicio de autenticación de Firebase Auth.
 - Clave: 'uid', descripción: Uid almacenado en la base de datos del usuario del que se quiere ver el perfil.
 
-## Valores de retorno de la petición
+## Hace uso de:
+- Módulo funciones_usuario : usuario_login,check_userlogged_in,usuario_getvaloraciones
+- Módulo productos: ProductosFavoritos
+- Módulo serializers : UserSerializer,ProductoSerializerList, ProductosFavoritos
 
-### Error 404
-En caso de que no se encuentre el usuario dentro de la base de datos con el uid recibido.
+## Valores  de la petición
 
-### Error 401
-En caso de que no se haya podido actualizar la última conexión del usuario.
+### Token vacío
+Devuelve una respuesta a la página anterior con los siguientes parámetros:
+```
+{
+'loggedin': False,
+'error' : 'El usuario no se ha encontrado.'
+}
+```
 
-### Error 400
-En caso de que el método de petición no sea POST o que no exista la clave 'token' o 'uid' en el body de la petición.
+### El usuario no está loguado.
+Devuelve un render a la página index con los siguientes parámetros.
+```
+{
+'loggedin': False,
+'error' : 'No ha iniciado sesión'
+}
+```
+### A fallado algo durante la ejecución 
+Devuelve un render a la página perfilUsuario con los siguientes parámetros:
+```
+{
+'loggedin': True, 
+'informacion_basica' : [],
+'productos' : [],
+'valoraciones': []
+}
+```
 
 ### 200 OK
 En caso de que se hayan recuperado los datos del perfil del usuario.
