@@ -10,16 +10,21 @@ Función que permite el inicio de sesión y el registro de usuarios haciendo uso
 ### Body:
 - Clave: 'token', descripción: Token temporal de sesión dado por el servicio de autenticación de Firebase Auth.
 
-## Valores de retorno de la petición
+## Hace uso de:
+- Módulo funciones_usuario : usuario_login
 
-### Error 404
-En caso de que no se encuentre el usuario dentro de la base de datos de Firebase mediante el token recibido.
+## Retorno de la petición
 
 ### Error 401
 En caso de que el usuario este tenga prohibido el uso de su cuenta debido a un baneo por acumulación de reportes.
 
 ### Error 400
-En caso de que el método de petición no sea POST o que no exista la clave 'token' en el body de la petición.
+En caso de que el método de petición no sea POST y que se trate de una petición de móvil, en caso de web devolverá como respuesta la página anterior.
+
+### Error durante la verificación.
+En caso de cualquier error durante la verificación se devolverá en el caso de movil una redirección a la página anterior con el siguiente parámetro:
+{'error' : 'Token no recibido'}
+En el caso de web, se devolverá una petición de error descrita anteriormente
 
 ### 200 OK
 En caso de que el usuario ya exista en la base de datos del servidor, y sea un Login.
