@@ -11,11 +11,6 @@ Función que devuelve todo el perfil de un usuario, incluyendo sus productos y s
 - Clave: 'token', descripción: Token temporal de sesión dado por el servicio de autenticación de Firebase Auth.
 - Clave: 'uid', descripción: Uid almacenado en la base de datos del usuario del que se quiere ver el perfil.
 
-## Hace uso de:
-- Módulo funciones_usuario : usuario_login,check_userlogged_in,usuario_getvaloraciones
-- Módulo productos: ProductosFavoritos
-- Módulo serializers : UserSerializer,ProductoSerializerList, ProductosFavoritos
-
 ## Valores  de la petición
 
 ### Token vacío
