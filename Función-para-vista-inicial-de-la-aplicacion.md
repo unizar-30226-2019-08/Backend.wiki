@@ -7,17 +7,56 @@
 Función que devuelve la lista de productos ordenados según los likes que tengan, para la vista inicial de la aplicación.
 
 ## Valores de retorno de la petición
+### Error 404 
+En caso de no encontrar el producto no se haya encontrado y sea de móvil. En caso de web, devuelve un render a productodetallado con los siguientes datos:
+- Si el usuario está logueado.
+```
+{
+'loggedin': True
+'informacion_basica' : Devuelve el usuario serializado. El JSON Se puede observar en el módulo serializers, UserProfilSerializer
+'productos_favoritos': Devuelve los productos favoritos serializados del usuario serializados. El JSON se puede observar en el móduglo serializers, ProductoSerializerList
+'producto': Devuelve el producto serializado. Mirar el caso 200 OK
+}
+```
+- Si no está logueado.
+```
+{
+'loggedin': False
+'producto': Devuelve el producto serializado. Mirar el caso 200 OK
+}
+```
 
 ### Error 500
-En caso de que se de un error al recuperarse los productos de la base de datos.
+En caso de que se de un error al recuperarse los productos de la base de datos. En caso de web, devuelve un render a productodetallado con los siguientes datos:
+- Si el usuario está logueado.
+```
+{
+'loggedin': True
+'informacion_basica' : Devuelve el usuario serializado. El JSON Se puede observar en el módulo serializers, UserProfilSerializer
+'productos_favoritos': Devuelve los productos favoritos serializados del usuario serializados. El JSON se puede observar en el móduglo serializers, ProductoSerializerList
+'producto': Exception_in_server
+}
+```
+- Si no está logueado.
+```
+{
+'loggedin': False
+'producto':Exception_in_server
+}
+```
 
 ### Error 400
-En caso de que el método de petición no sea GET.
+En caso de que el método de petición no sea de tipo GET.
 
 ### 200 OK
 En caso de que la petición se haya realizado con éxito.
-Se devolverá ademas un diccionario de datos JSON con la siguiente apariencia por cada producto:
+En caso de móvil,se devolverá un diccionario de datos JSON con la siguiente apariencia por cada producto:
+
 ```
+- Petición móvil
+{'producto': Devuelve un producto serializado}
+
+- Producto
 {
     "nombre":"nombre del producto", 
     "precio":"precio del producto",
