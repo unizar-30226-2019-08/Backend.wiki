@@ -23,7 +23,8 @@ Función que permite la creación y el añadido de un nuevo producto al sistema 
 En caso de que no se encuentre el usuario dentro de la base de datos de Firebase o en la del sistema mediante el token recibido.
 
 ### Error 400
-En caso de que el método de petición no sea POST o que no se encuentre alguno de los valores necesarios (los descritos anteriormente) en el body de la petición.
-
+En caso de que no se encuentre alguno de los valores necesarios (los descritos anteriormente) en el body de la petición.
+### Error 500
+En caso de que haya habido error interno a la hora de crear un producto.
 ### 201 CREATED
 En caso de que el producto haya sido creado satisfactoriamente en el sistema.
