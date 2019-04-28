@@ -51,12 +51,12 @@ En caso de que el método de petición no sea de tipo GET.
 ### 200 OK
 En caso de que la petición se haya realizado con éxito.
 En caso de móvil,se devolverá un diccionario de datos JSON con la siguiente apariencia por cada producto:
-
-```
 - Petición móvil
+```
 {'producto': Devuelve un producto serializado}
-
+```
 - Producto
+```
 {
     "nombre":"nombre del producto", 
     "precio":"precio del producto",
@@ -78,5 +78,22 @@ En caso de móvil,se devolverá un diccionario de datos JSON con la siguiente ap
     "contenido_multimedia":"Los contenidos multimedia que tiene el producto",
             "contenido_url":"contenido multmedia", 
             "orden_en_producto":"Orden del contenido multimedia dentro del producto"
+}
+```
+En caso de web, devuelve un render a productodetallado con los siguientes datos:
+- Si el usuario está logueado.
+```
+{
+'loggedin': True
+'informacion_basica' : Devuelve el usuario serializado. El JSON Se puede observar en el módulo serializers, UserProfilSerializer
+'productos_favoritos': Devuelve los productos favoritos serializados del usuario serializados. El JSON se puede observar en el móduglo serializers, ProductoSerializerList
+'producto': Devuelve el producto serializado. Mirar el caso 200 OK
+}
+```
+- Si no está logueado.
+```
+{
+'loggedin': False
+'producto': Devuelve el producto serializado. Mirar el caso 200 OK
 }
 ```
