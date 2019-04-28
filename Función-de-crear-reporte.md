@@ -21,5 +21,5 @@ En caso de que no se encuentre el usuario a reportar en la base de datos. En cas
 En caso de que el método de petición no sea POST, o que no exista la clave 'token', 'uid' o 'comentario' en el body de la petición. En caso de web manda un redirect a la raíz '/'
 
 ### 201 CREATED
-En caso de que se haya creado el reporte con éxito. En caso de web manda un redirect a la raíz '/'
+En caso de que se haya creado el reporte con éxito.
  
