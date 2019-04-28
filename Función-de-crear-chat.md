@@ -14,7 +14,10 @@ Método que permite la creación de un chat entre dos usuarios registrados para 
 ## Valores de retorno de la petición
 
 ### Error 400
-En caso de que el método de petición no sea POST , que no exista la clave '**token**' en el body de la petición , que no exista el identificador de producto '**idProducto**' o que no exista el identificador de usuario '**uidUsuario**'
+En caso de que no exista la clave '**token**' en el body de la petición , que no exista el identificador de producto '**idProducto**' o que no exista el identificador de usuario '**uidUsuario**'.  En caso de web manda un redirect a la raíz '/'
+
+### Error 404
+En caso de que no exista no exista alguno de los usuarios o productos en la base de datos del sistema.  En caso de web manda un redirect a la raíz '/'
 
 ### 201 CREATED
-En caso de que exista el usuario asociado al token Firebase **token** y a su vez, exista un producto identificado con **idProducto** asociado a dicho usuario y un segundo usuario identificado por **uidUsuario** crea una instancia de chat en la base de datos del sistema.
+En caso de que exista el usuario asociado al token Firebase **token** y a su vez, exista un producto identificado con **idProducto** asociado a dicho usuario y un segundo usuario identificado por **uidUsuario** crea una instancia de chat en la base de datos del sistema. En web manda un redirect a 'get_user_profile'
