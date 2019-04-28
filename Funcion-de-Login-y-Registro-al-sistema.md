@@ -12,6 +12,7 @@ Función que permite el inicio de sesión y el registro de usuarios haciendo uso
 
 ## Hace uso de:
 - Módulo funciones_usuario : usuario_login
+- Módulo serializers : UserSerializer
 
 ## Retorno de la petición
 
@@ -35,6 +36,8 @@ Se devolverá ademas un diccionario de datos JSON con la siguiente apariencia:
     "nombre":"nombre_del_usuario_dado_por_firebase_o_cogido_del_email",
     "ciudad":"ciudad_en_la_que_se_registró_o_reside_el_usuario",
     "conectado":true o false //dependiendo si el usuario se ha conectado en los últimos 5 minutos
+    "imagen_perfil": Contiene el path a la imagen de perfil del usuario
+    "media_valoraciones": Decimal que describe la media de valoraciones de ese usuario
 }
 ```
 ### 201 CREATED
@@ -46,5 +49,7 @@ Se devolverá ademas un diccionario de datos JSON con la siguiente apariencia:
     "nombre":"nombre_del_usuario_dado_por_firebase_o_cogido_del_email",
     "ciudad":"ciudad_en_la_que_se_registró_o_reside_el_usuario",
     "conectado":true o false //dependiendo si el usuario se ha conectado en los últimos 5 minutos
+    "imagen_perfil": Contiene el path a la imagen de perfil del usuario
+    "media_valoraciones": Decimal que describe la media de valoraciones de ese usuario
 }
 ```
