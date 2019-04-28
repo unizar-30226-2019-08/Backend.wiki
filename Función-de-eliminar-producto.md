@@ -13,14 +13,14 @@ Método que permite la eliminación de un producto identificado con identificado
 ## Valores de retorno de la petición
 
 ### Error 404
-En caso de que no se encuentre el producto identificado con **idProducto** asociado al usuario identificado a través del token Firebase **token**.
+En caso de que no se encuentre el producto identificado con **idProducto** asociado al usuario identificado a través del token Firebase **token**. En caso web redirige a la página de inicio.
 
 
 ### Error 400
-En caso de que el método de petición no sea POST , que no exista la clave '**token**' en el body de la petición o que no exista el identificador de producto '**idProducto**'
+En caso de que el método de petición no sea POST , que no exista la clave '**token**' en el body de la petición o que no exista el identificador de producto '**idProducto**'. En caso de web redirige a la página de inicio.
 
 ### Error 401
-En caso de que el usuario que ha intentado borrar el producto no sea el mismo que el propietario de dicho producto.
+En caso de que el usuario que ha intentado borrar el producto no sea el mismo que el propietario de dicho producto. En caso de web redirige a la página de inicio.
 
 ### 200 OK
-En caso de que exista el usuario asociado al token Firebase **token** y a su vez, exista un producto identificado con **idProducto** asociado a dicho usuario y se haya conseguido eliminar el producto asociado al identificador.
+En caso de que exista el usuario asociado al token Firebase **token** y a su vez, exista un producto identificado con **idProducto** asociado a dicho usuario y se haya conseguido eliminar el producto asociado al identificador. En caso web redirige a la función 'get_user_products'
