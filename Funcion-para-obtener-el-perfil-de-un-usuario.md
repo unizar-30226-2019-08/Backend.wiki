@@ -47,6 +47,7 @@ Devuelve un render a la página 'perfilUsuario' con los siguientes parámetros:
 ```
 ### No se ha mandado el parámetro 'uid'
 Devuelve un render a 'perfilusuario' con sus productos favoritos en los siguientes parámetros:
+```
 {'loggedin': True, 
 'informacion_basica' : Devuelve una serialización del usuario que ha realizado la petición. Ver UserProfileSerializer , 
 'productos_favoritos': Devuelve una serialización de los productos favoritos del usuario ver ProductoSerializerList,
@@ -54,7 +55,7 @@ Devuelve un render a 'perfilusuario' con sus productos favoritos en los siguient
 'valoraciones': Devuelve una serialización de las valoraciones de un usuario. ValidacionEstrellaSerializer, 
 'coincidentUser': True 
 }
-
+```
 ### 200 OK
 En caso de que se hayan recuperado los datos del perfil del usuario pasado como parámetro pasado como 'uid'. Devolverá los siguientes datos:
 ```
