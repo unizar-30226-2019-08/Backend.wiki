@@ -13,14 +13,37 @@ Función que devuelve la lista de productos que está vendiendo el usuario en la
 ## Valores de retorno de la petición
 
 ### Error 404
-En caso de que no se encuentre el usuario dentro de la base de datos de Firebase mediante el token recibido.
+En caso de que no se encuentre el usuario dentro de la base de datos de Firebase mediante el token recibido. En caso web devuelve los siguientes parametros:
+- Si está logueado 
+```
+ {
+'loggedin': logged,
+'informacion_basica' : Devuelve una serialización del usuario. Ver UserProfileSerializer, 
+'productos_favoritos': Devuelve una serialización de los productos del usuario. Ver ProductoSerializerList 
+, 'productos': []
+}
+```
+- Si no esta logueado:
+{
+'loggedin': logged, 
+'productos': []
+}
 
 ### Error 400
-En caso de que el método de petición no sea POST o que no exista la clave 'token' en el body de la petición.
+En caso de que el método de petición no exista el token. En web devuelve un render a 'index' con los siguientes parámetros:
+
+```
+{
+'loggedin': False, 'productos' : []
+}
+```
 
 ### 200 OK
 En caso de que la petición se haya realizado con éxito.
-Se devolverá ademas un diccionario de datos JSON con la siguiente apariencia por cada producto (considerando una lista de productos), donde cada diccionario JSON de producto irá separado por comas:
+En el caso móvil,se devolverá un diccionario JSON de producto irá separado por comas:
+```
+{'productos': Serialización inferior}
+```
 ```
 {
     "nombre":"nombre del producto", 
@@ -50,4 +73,12 @@ Se devolverá ademas un diccionario de datos JSON con la siguiente apariencia po
             "orden_en_producto":"Orden del contenido multimedia dentro del producto"
     }
 }
+```
+En el caso web devolverá un render a 'enventa' con los siguientes parámetros:
+- Si esta logueado:
+```
+{'loggedin': logged, 
+'informacion_basica' : Devuelve una serialización del usuario. Ver UserProfileSerializer, 
+'productos_favoritos': Devuelve una serialziación de los productos ver ProductoSerializerList, 
+'productos': Devuelve una serialziación de productos. Ver ProductoSerializer}
 ```
