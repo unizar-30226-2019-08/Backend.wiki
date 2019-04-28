@@ -1,7 +1,7 @@
 # Función para mostrar la vista inicial de la aplicacion con los productos
 
 ### URL: /api/generic_product_view
-###  Método de petición: GET
+###  Método de petición: POST,GET
 
 ## Descripción
 Función que devuelve la lista de productos ordenados según los likes que tengan, para la vista inicial de la aplicación.
@@ -45,8 +45,6 @@ En caso de que se de un error al recuperarse los productos de la base de datos. 
 }
 ```
 
-### Error 400
-En caso de que el método de petición no sea de tipo GET.
 
 ### 200 OK
 En caso de que la petición se haya realizado con éxito.
