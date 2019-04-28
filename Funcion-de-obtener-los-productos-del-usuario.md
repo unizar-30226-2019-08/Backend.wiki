@@ -79,6 +79,13 @@ En el caso web devolverá un render a 'enventa' con los siguientes parámetros:
 ```
 {'loggedin': logged, 
 'informacion_basica' : Devuelve una serialización del usuario. Ver UserProfileSerializer, 
-'productos_favoritos': Devuelve una serialziación de los productos ver ProductoSerializerList, 
-'productos': Devuelve una serialziación de productos. Ver ProductoSerializer}
+'productos_favoritos': Devuelve una serialización de los productos ver ProductoSerializerList, 
+'productos': Devuelve una serialización de productos. Ver ProductoSerializer}
+```
+- Si no está logueado:
+```
+{
+'loggedin': logged,
+'productos': Devuelve una serialización de los productos ver ProductoSerializerList
+}
 ```
