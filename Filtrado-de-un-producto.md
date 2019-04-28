@@ -1,33 +1,56 @@
-# Función de filtrado de productos
+# Función para encontrar los productos que coincidan con la búsqueda del usuario
 
 ### URL: /api/filter_product
 ###  Método de petición: POST
 
 ## Descripción
-Función que permite el filtrado de productos mediante tags, distancia máxima al usuario, precio mínimo, precio máximo y valoración media del vendedor mínima.
+Función que devuelve la lista de productos que coinciden con la búsqueda que ha realizado el usuario en la aplicación.
 
 ## Parámetros de la petición
-### Body: (Se presupone que en todas las situaciones, los valores serán del tipo string)
+### Body:
 - Clave: 'token', descripción: Token temporal de sesión dado por el servicio de autenticación de Firebase Auth.
-- Clave: 'tags', descripción: Lista JSON con el nombre de los tags bajo los cuales desea filtrar el usuario.
-- Clave: 'latitud', descripción: Valor con hasta seis dígitos de precisión decimal correspondiente a la latitud de la posición geográfica del usuario o establecida por este.
-- Clave: 'longitud', descripción: Valor con hasta seis dígitos de precisión decimal correspondiente a la longitud de la posición geográfica del usuario o establecida por este.
-- Clave: 'distancia_maxima', descripción: Distancia máxima en kilómetros con precisión decimal, hasta la cuál el usuario desea filtrar productos (círculo con centro en la posición geográfica del usuario y radio distancia_maxima).
-- Clave: 'precio_minimo', descripción: Precio mínimo a partir del cual desea filtrar el usuario.
-- Clave: 'precio_maximo', descripción: Precio máximo hasta el cual desea filtrar el usuario.
-- Clave: 'calificacion_minima', descripción: Calificacion mínima a partir del cual desea filtrar el usuario.
+- Clave: 'tags', descripción: Palabras clave introducidas por el usuario para buscar los tag de un producto.
+- Clave: 'latitud', descripción: Decimal que describe la latitud a la cual se encuentra el usuario.
+- Clave: 'longitud',  descripción: Decimal que describe la longitud a la cual se encuentra el usuario.
+- Clave: 'precio_minimo', descripción: Entero que describe el precio mínimo para filtrar el producto.
+- Clave: 'precio_maximo', descripción: Entero que describe el precio máximo para filtrar el producto.
+- Clave: 'calificación_minima', descripción: Decimal que describe la calificación mínima asociada al usuario que vende el producto.
 
 ## Valores de retorno de la petición
 
 ### Error 500
-En caso de que ocurra un error en el cálculo de posición geográfica o en el seleccionado de las tags utilizadas por el usuario.
-
+En caso de que se de un error al filtrar producto y se trate de movil en caso de móvil devolverá un render a 'index' con las siguientes características:
+- Si esta logueado:
+```
+{
+'loggedin': logged, 
+'informacion_basica' : Devuelve una serialización de usuario a través de UserSerialzieProfile, '
+productos_favoritos':Devuelve una serialización con los productos favoritos del usuario. Ver ProductoSerializerList, 
+'productos': []
+}
+```
+- No está logueado
+```
+{
+'loggedin': logged, 'productos': []
+}
+```
 ### Error 400
-En caso de que la petición no tenga los campos necesarios o no sea una petición POST.
+En caso de que no se haya conseguid el token se devolverá la siguiente respuesta. En caso de web devolverá un render a 'index' con los siguientes parametros:
+```
+{
+'loggedin': False, 
+'productos': []
+}
+```
 
 ### 200 OK
-En caso de que todo sea correcto y se logren filtrar adecuadamente los productos.
-Se devolverá ademas un diccionario de datos JSON con la siguiente apariencia por producto (si hay múltiples, será una lista separada por comas de este tipo de objeto JSON):
+En caso de que la petición se haya realizado con éxito.
+En caso de móvil diccionario de datos JSON con la siguiente apariencia por cada producto:
+```
+{'productos': Serialización de producto inferior.
+}
+```
 ```
 {
     "nombre":"nombre del producto", 
@@ -56,5 +79,13 @@ Se devolverá ademas un diccionario de datos JSON con la siguiente apariencia po
             "contenido_url":"contenido multmedia", 
             "orden_en_producto":"Orden del contenido multimedia dentro del producto"
     }
+}
+```
+En el caso de web devolverá una respuesta como la de continuación:
+```
+{'loggedin': logged, 
+'informacion_basica' : Devuelve una serialización del usuario que realiza la petición. Ver UserSerialzieProfile, 
+'productos_favoritos': Devuelve una serialización de productos favoritos. Ver ProductoSerializerList
+'productos': Devuelve una serialización de producto. Ver parte Superior
 }
 ```
