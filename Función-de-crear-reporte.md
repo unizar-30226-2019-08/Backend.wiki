@@ -15,10 +15,11 @@ Función que crea un reporte a un usuario determinado de la aplicación.
 ## Valores de retorno de la petición
 
 ### Error 404
-En caso de que no se encuentre el usuario a reportar en la base de datos.
-
+En caso de que no se encuentre el usuario a reportar en la base de datos. En caso de web manda un redirect a la raíz '/'
+ 
 ### Error 400
-En caso de que el método de petición no sea POST, o que no exista la clave 'token', 'uid' o 'comentario' en el body de la petición..
+En caso de que el método de petición no sea POST, o que no exista la clave 'token', 'uid' o 'comentario' en el body de la petición. En caso de web manda un redirect a la raíz '/'
 
 ### 201 CREATED
-En caso de que se haya creado el reporte con éxito.
+En caso de que se haya creado el reporte con éxito. En caso de web manda un redirect a la raíz '/'
+ 
