@@ -1,7 +1,7 @@
 # Función de obtención del perfil de usuario
 
 ### URL: /api/get_user_profile
-###  Método de petición: POST
+###  Método de petición: POST,GET
 
 ## Descripción
 Función que devuelve todo el perfil de un usuario, incluyendo sus productos y sus valoraciones.
