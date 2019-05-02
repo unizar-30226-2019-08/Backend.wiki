@@ -1,0 +1,12 @@
+# Función de serialización de un usuario
+Se encarga de la transformación de un usuario a formato JSON.
+## Campos
+```
+{
+'pk': Contiene un identificador único de reporte
+'usuario_reportado': Contiene una serialización de un usuario.
+'causa': Cadena de caracteres que designa la causa asociada a un reporte
+}
+```
+
+
