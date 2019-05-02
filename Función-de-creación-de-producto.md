@@ -6,6 +6,14 @@
 ## Descripción
 Función que permite la creación y el añadido de un nuevo producto al sistema por parte de un usuario, incluyendo toda la información y el contenido multimedia que esté asignado a este producto.
 
+|       |                                   Entrada                                   | Salida: Error 500 - Error interno                      | Salida: Error 400                            | Salida: Error 404                          | Salida: No hay token                                      | Salida: OK 201                           |
+|-------|:---------------------------------------------------------------------------:|--------------------------------------------------------|----------------------------------------------|--------------------------------------------|-----------------------------------------------------------|------------------------------------------|
+|       | token                                                                       |                                                        |                                              |                                            |                                                           |                                          |
+|       |  latitud,longitud,nombre,precio,estado_producto,tipo_envio,descripcion,tags |                                                        |                                              |                                            |                                                           |                                          |
+| Movil | HTTP_APPMOVIL                                                               | Response(status=status.HTTP_500_INTERNAL_SERVER_ERROR) | Response(status=status.HTTP_400_BAD_REQUEST) | Response(status=status.HTTP_404_NOT_FOUND) | Response(status=status.HTTP_400_BAD_REQUEST)              | Response(status=status.HTTP_201_CREATED) |
+| Web   |                                                                             | redirect('/')                                          | redirect('/')                                | redirect('/')                              | render(request, 'bookalo/index.html', {'loggedin': False} | redirect('/api/get_user_products'        |
+|       |                                                                             |                                                        |                                              |                                            |                                                           |                                          |
+
 ## Parámetros de la petición
 ### Body:
 - Clave: 'token', descripción: Token temporal de sesión dado por el servicio de autenticación de Firebase Auth.
