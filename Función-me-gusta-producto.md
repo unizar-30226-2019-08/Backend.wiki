@@ -6,6 +6,14 @@
 ## Descripción
 Función que permite que el usuario de me gusta a un producto concreto y este se guarde en su lista de favoritos, para que pueda acceder fácilmente a este desde su perfil.
 
+|       |    Entrada    | Salida: Error 400 - Error interno            | Salida: Error 404  - no encontrado         | Salida: OK 201                    |   |
+|-------|:-------------:|----------------------------------------------|--------------------------------------------|-----------------------------------|---|
+|       | token         |                                              |                                            |                                   |   |
+|       |  idProducto   |                                              |                                            |                                   |   |
+| Movil | HTTP_APPMOVIL | Response(status=status.HTTP_400_BAD_REQUEST) | Response(status=status.HTTP_404_NOT_FOUND) | Response(status=status.HTTP_200_  |   |
+| Web   |               | redirect('/')                                | redirect('/')                              | redirect('/api/get_user_profile') |   |
+|       |               |                                              |                                            |                                   |   |
+
 ## Parámetros de la petición
 ### Body (todos los parámetros se presuponen del tipo string:
 - Clave: 'token', descripción: Token temporal de sesión dado por el servicio de autenticación de Firebase Auth.
