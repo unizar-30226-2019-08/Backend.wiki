@@ -6,12 +6,12 @@
 ## Descripción
 Función que se encarga de devolver las notificaciones pendientes asociadas a un usuario.
 
-|       |    Entrada    | Salida: Error 400                            | Salida: Error 404                          | Salida: Error 500                                      |  Salida: Ok 200            |
-|-------|:-------------:|----------------------------------------------|--------------------------------------------|--------------------------------------------------------|----------------------------|
-|       | token         |                                              |                                            |                                                        |                            |
-| Movil | HTTP_APPMOVIL | Response(status=status.HTTP_400_BAD_REQUEST) | Response(status=status.HTTP_404_NOT_FOUND) | Response(status=status.HTTP_500_INTERNAL_SERVER_ERROR) | Response({'notifiaciones': |
-| Web   |               | Response(status=status.HTTP_400_BAD_REQUEST) | Response(status=status.HTTP_404_NOT_FOUND) | Response(status=status.HTTP_500_INTERNAL_SERVER_ERROR) | Response({'notifiaciones': |
-|       |               |                                              |                                            |                                                        |                            |
+|       |    Entrada    | Salida: Error 400                            | Salida: Error 404                          | Salida: Error 500                                      |  Salida: Ok 200                                                |
+|-------|:-------------:|----------------------------------------------|--------------------------------------------|--------------------------------------------------------|----------------------------------------------------------------|
+|       | token         |                                              |                                            |                                                        |                                                                |
+| Movil | HTTP_APPMOVIL | Response(status=status.HTTP_400_BAD_REQUEST) | Response(status=status.HTTP_404_NOT_FOUND) | Response(status=status.HTTP_500_INTERNAL_SERVER_ERROR) | Response({'notifiaciones': result}, status=status.HTTP_200_OK) |
+| Web   |               | Response(status=status.HTTP_400_BAD_REQUEST) | Response(status=status.HTTP_404_NOT_FOUND) | Response(status=status.HTTP_500_INTERNAL_SERVER_ERROR) | Response({'notifiaciones': result}, status=status.HTTP_200_OK) |
+|       |               |                                              |                                            |                                                        |                                                                |
 
 ## Parámetros de la petición
 ### Body (todos los parámetros se presuponen del tipo string):
