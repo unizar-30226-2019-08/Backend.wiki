@@ -10,6 +10,6 @@ Se encarga de la transformación de un chat a formato JSON.
 }
 ```
 
-[comprador](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
-[vendedor](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
-[producto](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
+- [comprador](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
+- [vendedor](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
+- [producto](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
