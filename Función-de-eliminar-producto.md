@@ -6,6 +6,14 @@
 ## Descripción
 Método que permite la eliminación de un producto identificado con identificador **idProducto** asociado a un usuario identificado a través del uso de un token de Firebase. 
 
+|       |    Entrada    | Salida: Error 400 - Error interno            | Salida: Error 401 - No autorizado             | Salida: Error 404  - no encontrado         | Salida: OK 201                     |   |
+|-------|:-------------:|----------------------------------------------|-----------------------------------------------|--------------------------------------------|------------------------------------|---|
+|       | token         |                                              |                                               |                                            |                                    |   |
+|       |  idProducto   |                                              |                                               |                                            |                                    |   |
+| Movil | HTTP_APPMOVIL | Response(status=status.HTTP_400_BAD_REQUEST) | Response(status=status.HTTP_401_UNAUTHORIZED) | Response(status=status.HTTP_404_NOT_FOUND) | Response(status=status.HTTP_200_   |   |
+| Web   |               | redirect('/')                                | redirect('/')                                 | redirect('/')                              | redirect('/api/get_user_products') |   |
+|       |               |                                              |                                               |                                            |                                    |   |
+
 ## Parámetros de la petición
 - Clave: 'idProducto', descripción: identificador numérico asociado a un producto concreto de un usuario concreto
 - Clave: 'token', descripción: Token temporal de sesión dado por el servicio de autenticación de Firebase Auth.
