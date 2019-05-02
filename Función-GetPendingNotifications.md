@@ -5,6 +5,7 @@
 
 ## Descripción
 Función que se encarga de devolver las notificaciones pendientes asociadas a un usuario.
+
 |       |    Entrada    | Salida: Error 400                            | Salida: Error 404                          | Salida: Error 500                                      |  Salida: Ok 200            |
 |-------|:-------------:|----------------------------------------------|--------------------------------------------|--------------------------------------------------------|----------------------------|
 |       | token         |                                              |                                            |                                                        |                            |
