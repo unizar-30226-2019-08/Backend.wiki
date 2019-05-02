@@ -1,6 +1,5 @@
 # Documentacion de la API REST de Bookalo
 ## Funciones definidas por la API
-https://github.com/unizar-30226-2019-08/Backend/wiki/Serializadores
 * [Serializadores](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializadores)
 * [api/login](https://github.com/unizar-30226-2019-08/Backend/wiki/Funcion-de-Login-y-Registro-al-sistema)
 * [api/generic_product_view](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-para-vista-inicial-de-la-aplicacion)
