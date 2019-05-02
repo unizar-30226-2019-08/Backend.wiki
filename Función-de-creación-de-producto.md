@@ -25,6 +25,10 @@ Función que permite la creación y el añadido de un nuevo producto al sistema 
 - Clave: 'tipo_envio', descripción: Breve comentario acerca de si el usuario puede enviar el producto a domicilio, a través de correo convencional o en mano.
 - Clave: 'descripcion', descripción: Descripción que el usuario ha dado al producto.
 - Clave: 'tags', descripción: Lista de nombres de tags que el usuario ha asociado al producto, ya sea mediante tags ya existentes en el sistema, como nuevas tags creadas por este.
+
+### Meta:
+- Clave: 'HTTP_APPMOVIL', descripción: Cabecera para la identificación de dispositivos móviles.
+
 ## Valores de retorno de la petición
 
 ### Error 404
