@@ -1,5 +1,5 @@
 # Función de serialización de un usuario
-Se encarga de la transformación de un usuario a formato texto.
+Se encarga de la transformación de un usuario a formato JSON.
 ## Campos
 ```
 {
