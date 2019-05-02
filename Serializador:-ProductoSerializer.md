@@ -18,5 +18,5 @@ Se encarga de la transformación de un producto a formato JSON.
 }
 ```
 ## Funciones útiles
-- get_contenido_multimedia(usuario) : Devuelve contenido multimedia asociado a un usuario.
-- get_valoracion_media_usuario: Devuelve la valoración media del usuario que ha vendido el producto.
+- get_contenido_multimedia(Objeto) : Devuelve contenido multimedia asociado a un usuario.
+- get_valoracion_media_usuario(Objeto): Devuelve la valoración media del usuario que ha vendido el producto.
