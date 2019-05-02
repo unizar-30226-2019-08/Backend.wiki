@@ -1,6 +1,7 @@
 # Documentacion de la API REST de Bookalo
 ## Funciones definidas por la API
-
+https://github.com/unizar-30226-2019-08/Backend/wiki/Serializadores
+* [Serializadores](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializadores)
 * [api/login](https://github.com/unizar-30226-2019-08/Backend/wiki/Funcion-de-Login-y-Registro-al-sistema)
 * [api/generic_product_view](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-para-vista-inicial-de-la-aplicacion)
 * [api/get_user_profile](https://github.com/unizar-30226-2019-08/Backend/wiki/Funcion-para-obtener-el-perfil-de-un-usuario)
@@ -14,3 +15,4 @@
 * [api/get_chats](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-Get_chats)
 * [api/privacypolicy](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-privacypolicy)
 * [api/get_pending_notifications](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-GetPendingNotifications)
+* [api/logout](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-de-logout)
