@@ -29,6 +29,8 @@ Función que devuelve la lista de productos que coinciden con la búsqueda que h
 - Clave: 'busqueda', descripción: String que designa el nombre a buscar.
 - Clave: 'calificación_minima', descripción: Decimal que describe la calificación mínima asociada al usuario que vende el producto.
 
+### Meta:
+- Clave: 'HTTP_APPMOVIL', descripción: Cabecera para la identificación de dispositivos móviles.
 ## Valores de retorno de la petición
 
 ### Error 500
