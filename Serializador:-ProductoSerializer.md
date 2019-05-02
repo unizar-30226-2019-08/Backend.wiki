@@ -4,8 +4,8 @@ Se encarga de la transformación de un producto a formato JSON.
 ```
 {
 'pk': Identificador único de usuario que viene determinado por el token Firebase
-'precio': Decimal que representa el precio asociado a un producto.
 'nombre': Cadena de caracteres que representa el nombre de un producto.
+'precio': Decimal que representa el precio asociado a un producto.
 'estado_producto : Cadena de caracteres que representa el estado de un producto
 'latitud': Decimal que contiene la latitud a la que se encuentra un producto.
 'longitud': Decimal que contiene la logitud en coordenadas cartesianas a la que se encuentra un producto.
