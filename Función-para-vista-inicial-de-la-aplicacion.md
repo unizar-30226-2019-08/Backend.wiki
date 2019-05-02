@@ -6,12 +6,6 @@
 ## Descripción
 Función que devuelve la lista de productos ordenados según los likes que tengan, para la vista inicial de la aplicación.
 
-## Parámetros de la petición
-### Body:
-- Clave: 'token', descripción: Token temporal de sesión dado por el servicio de autenticación de Firebase Auth.
-- Clave: 'producto_pk', descripción: Clave primaria asociada a un producto.
-### Meta:
-- Clave: 'HTTP_APPMOVIL', descripción: Cabecera para la identificación de dispositivos móviles.
 
 |                  |    Entrada    | Salida: Error 404                                                                                                                                                                | Salida: Error interno 500                                                                                                                                                                                                | Salida:correcta                                                                                                                                                                              |
 |------------------|:-------------:|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -24,6 +18,16 @@ Función que devuelve la lista de productos ordenados según los likes que tenga
 - informacion_basica: [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
 - productos_favoritos: [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 - producto: [ProductSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
+
+
+## Parámetros de la petición
+### Body:
+- Clave: 'token', descripción: Token temporal de sesión dado por el servicio de autenticación de Firebase Auth.
+- Clave: 'producto_pk', descripción: Clave primaria asociada a un producto.
+### Meta:
+- Clave: 'HTTP_APPMOVIL', descripción: Cabecera para la identificación de dispositivos móviles.
+
+
 ## Valores de retorno de la petición
 ### Error 404 
 En caso de no encontrar el producto no se haya encontrado y sea de móvil. En caso de web, devuelve un render a productodetallado con los siguientes datos:
