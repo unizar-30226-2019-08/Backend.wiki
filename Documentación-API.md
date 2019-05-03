@@ -5,8 +5,9 @@ A continuación se presentan las distintas funciones que expone la API REST del 
 ## Funciones definidas por la API
 * [Serializadores](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializadores)
 * [/index](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-de-index)
-* [api/login](https://github.com/unizar-30226-2019-08/Backend/wiki/Funcion-de-Login-y-Registro-al-sistema)
 * [/generic_product_view](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-para-vista-inicial-de-la-aplicacion)
+* [/privacypolicy](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-privacypolicy)
+* [api/login](https://github.com/unizar-30226-2019-08/Backend/wiki/Funcion-de-Login-y-Registro-al-sistema)
 * [api/get_user_profile](https://github.com/unizar-30226-2019-08/Backend/wiki/Funcion-para-obtener-el-perfil-de-un-usuario)
 * [api/filter_product](https://github.com/unizar-30226-2019-08/Backend/wiki/Filtrado-de-un-producto)
 * [api/get_user_products](https://github.com/unizar-30226-2019-08/Backend/wiki/Funcion-de-obtener-los-productos-del-usuario)
@@ -16,6 +17,5 @@ A continuación se presentan las distintas funciones que expone la API REST del 
 * [api/delete_product](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-de-eliminar-producto)
 * [api/like_product](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-me-gusta-producto)
 * [api/get_chats](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-Get_chats)
-* [/privacypolicy](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-privacypolicy)
 * [api/get_pending_notifications](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-GetPendingNotifications)
 * [/logout](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-de-logout)
