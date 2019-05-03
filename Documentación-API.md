@@ -1,4 +1,7 @@
 # Documentacion de la API REST de Bookalo
+
+A continuación se presentan las distintas funciones que expone la API REST del servidor de Bookalo, tanto en su versión para web, como en su versión para móvil. Los nombres indicados para cada una de las funciones son los enlaces relativos que han de ser utilizados para obtener el resultado esperado.
+
 ## Funciones definidas por la API
 * [Serializadores](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializadores)
 * [api/index](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-de-index)
