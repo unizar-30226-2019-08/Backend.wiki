@@ -27,7 +27,7 @@ Error interno de servidor or cualquier circunstancia durante la ejecucción de l
 #### Movil:
 
 ```
-  Response({'productos': serializer.data}, status=status.HTTP_200_OK)
+  Response({'productos': serializer.data}, status=status.HTTP_200_OK)})
 ```
 - 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 
