@@ -35,7 +35,7 @@ Error interno de servidor or cualquier circunstancia durante la ejecucción de l
 #### Web
 En caso de web devuelve un render a index con los siguientes parámetros:
 
-- Si el usuario está logueado:
+##### Si el usuario está logueado:
 
 ```
 render(request, 'bookalo/index.html', {'loggedin': True, 'informacion_basica' : UserProfileSerializer(user).data, 'productos_favoritos':serializer_favs.data, 'productos': serializer.data})
@@ -53,7 +53,7 @@ render(request, 'bookalo/index.html', {'loggedin': True, 'informacion_basica' : 
 - 'productos_favoritos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 
 
-- Si el usuario no está logueado:
+##### Si el usuario no está logueado:
 ```
 render(request, 'bookalo/index.html', {'loggedin': False, 'productos': serializer.data})
 ``` 
