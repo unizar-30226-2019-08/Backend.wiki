@@ -1,7 +1,7 @@
 # Función para eliminar de las cookies el token
 
 ### URL: /api/logout
-###  Método de petición: POST,GET
+###  Método de petición: POST, GET
 
 ## Descripción
 Función específica para Bookalo Web, que elimina las cookies de sesión, cerrando la sesión del usuario.
