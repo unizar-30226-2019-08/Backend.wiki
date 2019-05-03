@@ -6,31 +6,41 @@
 ## Descripción
 Funcón que muestra la página principal del sistema mostrando la información del usuario y de los productos en caso de estar registrado más relevante.
 
-|                  |    Entrada    | Salida: Error 500                                                                                                                                                  | Salida: 200 OK                                                                                                                                                   |
-|------------------|:-------------:|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                  | token         |                                                                                                                                                                    |                                                                                                                                                                  |
-| Movil            | HTTP_APPMOVIL | Response(status=status.HTTP_500_INTERNAL_SERVER_ERROR)                                                                                                             | Response({'productos': serializer.data}, status=status.HTTP_200_OK)                                                                                              |
-| Web(logueado)    |               | render(request, 'bookalo/index.html', {'loggedin': True, 'informacion_basica' : UserProfileSerializer, 'productos_favoritos':productos favoritos, 'productos': []} | render(request, 'bookalo/index.html', {'loggedin': True, 'informacion_basica' : UserProfileSerializer, 'productos_favoritos':favoritos, 'productos': productos}) |
-| Web(no logueado) |               | render(request, 'bookalo/index.html', {'loggedin': False, 'productos': []})                                                                                        | render(request, 'bookalo/index.html', {'loggedin': False, 'productos': productos_})                                                                              |
-
-- informacion_basica: [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
-- productos_favoritos: [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
-- producto: [ProductSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
-
 ## Parámetros de la petición
-### Body:
-- Clave: 'token', descripción: Token temporal de sesión dado por el servicio de autenticación de Firebase Auth.
-### Meta:
-- Clave: 'HTTP_APPMOVIL', descripción: Cabecera para la identificación de dispositivos móviles.
+### Body
+
+| Clave | Descripción |
+| ----- | ----------- |
+| token | Token de acceso de sesión de Firebase. Token temporal de 1h de duración, y que autentica al usuario |
+
+### Headers
+En caso de que la petición se realice desde la aplicación móvil, debe introducirse el siguiente header.
+
+| Clave | Descripción |
+| ----- | ----------- |
+| appmovil | Header HTTP con valor 'true', limitado al uso por la aplicación móvil, para que el servidor pueda saber el formato en el que tiene que retornar la información. |
 
 ## Retorno de la petición
 
 ### Error 500 
 Error interno de servidor or cualquier circunstancia durante la ejecucción de la función.
+#### Movil:
 
-En caso de móvil devuelve una respuesta marcando el error en caso de web devuelve un render a index con los siguientes parámtros:
+```
+  Response({'productos': serializer.data}, status=status.HTTP_200_OK)
+```
+- 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
+
+
+#### Web
+En caso de web devuelve un render a index con los siguientes parámetros:
 
 - Si el usuario está logueado:
+
+```
+render(request, 'bookalo/index.html', {'loggedin': True, 'informacion_basica' : UserProfileSerializer(user).data, 'productos_favoritos':serializer_favs.data, 'productos': serializer.data})
+``` 
+
 ```
 {
 'loggedin': True, 
@@ -39,7 +49,14 @@ En caso de móvil devuelve una respuesta marcando el error en caso de web devuel
 'productos': []
 }
 ```
+- 'informacion basica':  [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
+- 'productos_favoritos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
+
+
 - Si el usuario no está logueado:
+```
+render(request, 'bookalo/index.html', {'loggedin': False, 'productos': serializer.data})
+``` 
 ```
 {
 'loggedin': True,  
@@ -48,15 +65,28 @@ En caso de móvil devuelve una respuesta marcando el error en caso de web devuel
 ```
 
 ### 200 OK
-En caso de que el usuario ya exista en la base de datos del servidor, y sea un Login.En caso móvil devolvera una respuesta con los siguientes parametros:
+
+En caso de que el usuario ya exista en la base de datos del servidor, y sea un Login.
+
+#### Movil
+En caso móvil devolvera una respuesta con los siguientes parametros:
+```
+Response({'productos': serializer.data}, status=status.HTTP_200_OK
+```
+
 ```
 {
 'productos': Serialización de productos
 }
 ```
+- 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
+
+#### Web
 En caso de web se devolverá la siguientne información:
 - Si el usuario está logueado:
-
+```
+render(request, 'bookalo/index.html', {'loggedin': True, 'informacion_basica' : UserProfileSerializer(user).data, 'productos_favoritos':serializer_favs.data, 'productos': serializer.data})
+```
 ```
 {'loggedin': True, 
 'informacion_basica' : Serialización de un usuario
@@ -64,7 +94,13 @@ En caso de web se devolverá la siguientne información:
 'productos': Serialización de los productos
 }
 ```
+
+
 - Si el usuario no está logueado:
+
+```
+render(request, 'bookalo/index.html', {'loggedin': False, 'productos': serializer.data})
+```
 
 ```
 {
@@ -72,3 +108,5 @@ En caso de web se devolverá la siguientne información:
 'productos': Serialización de los productos asociados.
 }
 ```
+- 'informacion basica':  [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
+- 'productos_favoritos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
