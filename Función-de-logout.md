@@ -1,6 +1,6 @@
 # Función para eliminar de las cookies el token
 
-### URL: /api/logout
+### URL: /logout
 ###  Método de petición: POST, GET
 
 ## Descripción
