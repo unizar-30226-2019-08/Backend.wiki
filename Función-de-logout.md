@@ -4,10 +4,11 @@
 ###  Método de petición: POST,GET
 
 ## Descripción
-Función que devuelve la lista de productos ordenados según los likes que tengan, para la vista inicial de la aplicación.
+Función específica para Bookalo Web, que elimina las cookies de sesión, cerrando la sesión del usuario.
 
 |Entrada | Salida|
 |--------| ------|
 |Nada| Nada|
+
 ## Valores de retorno de la petición
 No retorna nada, elimina el token sin retorno.
