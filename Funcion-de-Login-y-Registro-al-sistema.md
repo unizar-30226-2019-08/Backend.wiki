@@ -6,6 +6,7 @@
 ## Descripción
 Función que permite el inicio de sesión y el registro de usuarios haciendo uso del login social que provee Google a través de Firebase.
 | Clave     | Descripción |
+| --------- | ----------- |
 | token     | Token de acceso de sesión de Firebase. Token temporal de 1h de duración, y que autentica al usuario |
 
 - retorno : [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
