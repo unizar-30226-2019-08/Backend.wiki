@@ -6,37 +6,73 @@
 ## Descripción
 Función que permite la creación y el añadido de un nuevo producto al sistema por parte de un usuario, incluyendo toda la información y el contenido multimedia que esté asignado a este producto.
 
-|       |                                   Entrada                                   | Salida: Error 500 - Error interno                      | Salida: Error 400                            | Salida: Error 404                          | Salida: No hay token                                      | Salida: OK 201                           |
-|-------|:---------------------------------------------------------------------------:|--------------------------------------------------------|----------------------------------------------|--------------------------------------------|-----------------------------------------------------------|------------------------------------------|
-|       | token                                                                       |                                                        |                                              |                                            |                                                           |                                          |
-|       |  latitud,longitud,nombre,precio,estado_producto,tipo_envio,descripcion,tags |                                                        |                                              |                                            |                                                           |                                          |
-| Movil | HTTP_APPMOVIL                                                               | Response(status=status.HTTP_500_INTERNAL_SERVER_ERROR) | Response(status=status.HTTP_400_BAD_REQUEST) | Response(status=status.HTTP_404_NOT_FOUND) | Response(status=status.HTTP_400_BAD_REQUEST)              | Response(status=status.HTTP_201_CREATED) |
-| Web   |                                                                             | redirect('/')                                          | redirect('/')                                | redirect('/')                              | render(request, 'bookalo/index.html', {'loggedin': False} | redirect('/api/get_user_products'        |
-|       |                                                                             |                                                        |                                              |                                            |                                                           |                                          |
-
 ## Parámetros de la petición
-### Body:
-- Clave: 'token', descripción: Token temporal de sesión dado por el servicio de autenticación de Firebase Auth.
-- Clave: 'latitud', descripción: Valor con hasta seis dígitos de precisión decimal correspondiente a la latitud de la posición geográfica del usuario o establecida por este.
-- Clave: 'longitud', descripción: Valor con hasta seis dígitos de precisión decimal correspondiente a la longitud de la posición geográfica del usuario o establecida por este.
-- Clave: 'nombre', descripción: Nombre o título que el usuario ha dado al producto.
-- Clave: 'precio', descripción: El precioestablecido por el usuario en euros, con hasta dos decimales, del producto que se ha creado.
-- Clave: 'estado_producto', descripción: Una de las siguientes cadenas a elegir por el usuario: "Nuevo", "Semi-nuevo", "Usado", "Antigüedad", "Roto", "Desgastado".
-- Clave: 'tipo_envio', descripción: Breve comentario acerca de si el usuario puede enviar el producto a domicilio, a través de correo convencional o en mano.
-- Clave: 'descripcion', descripción: Descripción que el usuario ha dado al producto.
-- Clave: 'tags', descripción: Lista de nombres de tags que el usuario ha asociado al producto, ya sea mediante tags ya existentes en el sistema, como nuevas tags creadas por este.
 
-### Meta:
-- Clave: 'HTTP_APPMOVIL', descripción: Cabecera para la identificación de dispositivos móviles.
+### Body:
+| Clave           | Descripción                                                                                         |   |
+|-----------------|-----------------------------------------------------------------------------------------------------|---|
+| token           | token de acceso de sesión de Firebase. Token temporal de 1h de duración, y que autentica al usuario |   |
+| files           | Conjunto de directorios asociados a los diferentes productos                                        |   |
+| latitud         | Decimal que representa la latitud en el eje terrestre                                               |   |
+| longitud        | Decimal que representa la longitud en el eje terrestre                                              |   |
+| nombre          | Cadena de caracteres asociados aun producto                                                         |   |
+| precio          | Decimal que representa el precio de un producto                                                     |   |
+| estado_producto | Cadena de caracteres que indica el estado de un producto                                            |   |
+| tipo_envio      | Cadena de caracteres que indica el tipo de envio                                                    |   |
+| descripción     | Cadena de caracteres que designa la descrición del producto                                         |   |
+| Tags            | Conjunto de tags de tipo tags asociados a un producto                                               |   |
+
+### Headers
+En caso de que la petición se realice desde la aplicación móvil, debe introducirse el siguiente header.
+
+| Clave | Descripción |
+| ----- | ----------- |
+| appmovil | Header HTTP con valor 'true', limitado al uso por la aplicación móvil, para que el servidor pueda saber el formato en el que tiene que retornar la información. |
 
 ## Valores de retorno de la petición
 
 ### Error 404
 En caso de que no se encuentre el usuario dentro de la base de datos de Firebase o en la del sistema mediante el token recibido.
-
+#### Movil
+```
+Response(status=status.HTTP_404_NOT_FOUND)
+```
+#### Web
+```
+redirect('/')
+```
 ### Error 400
 En caso de que no se encuentre alguno de los valores necesarios (los descritos anteriormente) en el body de la petición.
+
+#### Movil
+```
+Response(status=status.HTTP_400_BAD_REQUEST)
+```
+
+#### Web
+```
+redirect('/')
+```
 ### Error 500
 En caso de que haya habido error interno a la hora de crear un producto.
+
+#### Movil
+
+```
+(status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+```
+#### Web
+```
+redirect('/')
+```
 ### 201 CREATED
 En caso de que el producto haya sido creado satisfactoriamente en el sistema.
+
+#### Movil
+```
+Response(status=status.HTTP_201_CREATED)
+```
+#### Web
+```
+redirect('/api/get_user_products')
+```
