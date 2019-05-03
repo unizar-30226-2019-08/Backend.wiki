@@ -5,12 +5,10 @@
 
 ## Descripción
 Función que permite el inicio de sesión y el registro de usuarios haciendo uso del login social que provee Google a través de Firebase.
+| Clave     | Descripción |
+|:---------:|:-----------:|
+| token     | Token de acceso de sesión de Firebase. Token temporal de 1h de duración, y que autentica al usuario |
 
-|       |    Entrada    | Salida: error 404                                                                                                 | Salida: error 401                                                                                   | Salida: Error 400                                                                             | Salida: Error interno                                                                           | Salida:correcta                              |
-|-------|:-------------:|-------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------|----------------------------------------------|
-|       | token         |                                                                                                                   |                                                                                                     |                                                                                               |                                                                                                 |                                              |
-| movil | HTTP_APPMOVIL | Response(status=status.HTTP_404_NOT_FOUND)                                                                        | Response(retorno, status=status.HTTP_401_UNAUTHORIZED)                                              | Response(status=status.HTTP_400_BAD_REQUEST)                                                  | Response(status=status.HTTP_404_NOT_FOUND)                                                      | Response(retorno, status=status.HTTP_200_OK) |
-| web   |               | HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'),{'error' : 'El usuario no existe.'})             else: | HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'), {'error' : 'El usuario esta baneado.'}) | HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'), {'error' : 'Token no recibido.'}) | HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'),{'error' : 'El usuario no existe.'}) | Response(retorno, status=status.HTTP_200_OK) |
 - retorno : [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
 
 ## Parámetros de la petición
