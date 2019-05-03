@@ -1,6 +1,6 @@
 # Función encargada de realizar un render a la política de privacidad
 
-### URL: /api/privacypolicy
+### URL: /privacypolicy
 ###  Método de petición: POST,GET
 
 ## Descripción
