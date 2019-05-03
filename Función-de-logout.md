@@ -7,4 +7,4 @@
 Función específica para Bookalo Web, que elimina las cookies de sesión, cerrando la sesión del usuario.
 
 ## Valores de retorno de la petición
-No retorna nada, elimina el token sin retorno.
+No existe retorno para esta función.
