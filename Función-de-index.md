@@ -1,6 +1,6 @@
 # Función de Login y creación de index del sistema
 
-### URL: /api/index
+### URL: /index
 ###  Método de petición: POST,GET
 
 ## Descripción
