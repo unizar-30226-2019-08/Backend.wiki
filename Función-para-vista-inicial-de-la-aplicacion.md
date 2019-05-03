@@ -1,6 +1,6 @@
 # Función para mostrar la vista inicial de la aplicacion con los productos
 
-### URL: /api/generic_product_view
+### URL: /generic_product_view
 ###  Método de petición: POST,GET
 
 ## Descripción
