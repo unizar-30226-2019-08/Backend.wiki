@@ -8,23 +8,37 @@ Función que devuelve la lista de productos que coinciden con la búsqueda que h
 
 ## Parámetros de la petición
 ### Body:
+| Clave               | Descripción                                                                                         |   |
+|---------------------|-----------------------------------------------------------------------------------------------------|---|
+| token               | token de acceso de sesión de Firebase. Token temporal de 1h de duración, y que autentica al usuario |   |
+| tags                | Palabras clave introducidas por el usuario para buscar los tag de un producto.                      |   |
+| latitud             | Decimal que describe la latitud a la cual se encuentra el usuario                                   |   |
+| logitud             | Decimal que describe la longitud a la cual se encuentra el usuario.                                 |   |
+| precio_minimo       | Entero que describe el precio mínimo para filtrar el producto.                                      |   |
+| precio_maximo       | Entero que describe el precio máximo para filtrar el producto.                                      |   |
+| busqueda            | String que designa el nombre a buscar.                                                              |   |
+| calificacion_minima | Decimal que describe la calificación mínima asociada al usuario que vende el producto.              |   |
 
-- Clave: 'token', descripción: Token temporal de sesión dado por el servicio de autenticación de Firebase Auth.
-- Clave: 'tags', descripción: Palabras clave introducidas por el usuario para buscar los tag de un producto.
-- Clave: 'latitud', descripción: Decimal que describe la latitud a la cual se encuentra el usuario.
-- Clave: 'longitud',  descripción: Decimal que describe la longitud a la cual se encuentra el usuario.
-- Clave: 'precio_minimo', descripción: Entero que describe el precio mínimo para filtrar el producto.
-- Clave: 'precio_maximo', descripción: Entero que describe el precio máximo para filtrar el producto.
-- Clave: 'busqueda', descripción: String que designa el nombre a buscar.
-- Clave: 'calificación_minima', descripción: Decimal que describe la calificación mínima asociada al usuario que vende el producto.
+### Headers
+En caso de que la petición se realice desde la aplicación móvil, debe introducirse el siguiente header.
 
-### Meta:
-- Clave: 'HTTP_APPMOVIL', descripción: Cabecera para la identificación de dispositivos móviles.
-## Valores de retorno de la petición
+| Clave | Descripción |
+| ----- | ----------- |
+| appmovil | Header HTTP con valor 'true', limitado al uso por la aplicación móvil, para que el servidor pueda saber el formato en el que tiene que retornar la información. |
+
 
 ### Error 500
+#### Movil
 En caso de que se de un error al filtrar producto y se trate de movil en caso de móvil devolverá un render a 'index' con las siguientes características:
-- Si esta logueado:
+```
+Response(status=status.HTTP_500_INTERNAL_SERVER_ERROR) 
+```
+
+#### Web
+##### Si esta logueado:
+```
+render(request, 'bookalo/index.html', {'loggedin': logged, 'informacion_basica' : UserProfileSerializer(user).data , 'productos_favoritos':serializer_favs.data, 'productos': []})
+```
 ```
 {
 'loggedin': logged, 
@@ -33,14 +47,29 @@ productos_favoritos':Devuelve una serialización con los productos favoritos del
 'productos': []
 }
 ```
-- No está logueado
+##### No está logueado
+``` 
+render(request, 'bookalo/index.html', {'loggedin': logged, 'productos': []})
+``` 
 ```
 {
 'loggedin': logged, 'productos': []
 }
 ```
 ### Error 400
-En caso de que no se haya conseguid el token se devolverá la siguiente respuesta. En caso de web devolverá un render a 'index' con los siguientes parametros:
+#### Movil
+
+En caso de que no se haya conseguid el token se devolverá la siguiente respuesta. 
+```
+Response(status=status.HTTP_400_BAD_REQUEST)
+```
+#### Web
+En caso de web devolverá un render a 'index' con los siguientes parametros:
+
+```
+ render(request, 'bookalo/index.html', {'loggedin': False, 'productos': []})
+```
+
 ```
 {
 'loggedin': False, 
@@ -49,8 +78,12 @@ En caso de que no se haya conseguid el token se devolverá la siguiente respuest
 ```
 
 ### 200 OK
+#### Movil
 En caso de que la petición se haya realizado con éxito.
 En caso de móvil diccionario de datos JSON con la siguiente apariencia por cada producto:
+```
+Response({'productos': serializer.data}, status=status.HTTP_200_OK)
+```
 ```
 {'productos': Serialización de producto inferior.
 }
@@ -84,8 +117,14 @@ En caso de móvil diccionario de datos JSON con la siguiente apariencia por cada
             "orden_en_producto":"Orden del contenido multimedia dentro del producto"
     }
 }
+- 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 ```
+#### Web
+
 En el caso de web devolverá una respuesta como la de continuación:
+```
+render(request, 'bookalo/index.html', {'loggedin': logged, 'informacion_basica' : UserProfileSerializer(user).data , 'productos_favoritos':serializer_favs.data, 'productos': serializer.data})
+```
 ```
 {'loggedin': logged, 
 'informacion_basica' : Devuelve una serialización del usuario que realiza la petición. Ver UserSerialzieProfile, 
@@ -93,3 +132,6 @@ En el caso de web devolverá una respuesta como la de continuación:
 'productos': Devuelve una serialización de producto. Ver parte Superior
 }
 ```
+- 'informacion_basica': [UserProfileSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserProfileSerializer)
+- 'productos_avoritos':[ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
+- 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
