@@ -7,31 +7,36 @@
 Función que devuelve la lista de productos ordenados según los likes que tengan, para la vista inicial de la aplicación.
 
 
-|                  |    Entrada    | Salida: Error 404                                                                                                                                                                | Salida: Error interno 500                                                                                                                                                                                                | Salida:correcta                                                                                                                                                                              |
-|------------------|:-------------:|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                  | token         |                                                                                                                                                                                  |                                                                                                                                                                                                                          |                                                                                                                                                                                              |
-|                  | producto_pk   |                                                                                                                                                                                  |                                                                                                                                                                                                                          |                                                                                                                                                                                              |
-| movil            | HTTP_APPMOVIL | Response(status=status.HTTP_404_NOT_FOUND)                                                                                                                                       | Response(status=status.HTTP_500_INTERNAL_SERVER_ERROR)                                                                                                                                                                   | return Response({'producto': producto_serialziado}, status=status.HTTP_200_OK)                                                                                                               |
-| web(logueado)    |               | render(request, 'bookalo/productodetallado.html', {'loggedin': True, 'informacion_basica' : usuario_serializado, 'productos_favoritos': lista_favoritos,  'producto': producto } |  render(request, 'bookalo/productodetallado.html', {'loggedin': True, 'informacion_basica' : usuario_serializado, 'productos_favoritos': listaproductos_favoritos,  'producto': lista_productos ,'exception_in_server'}) | render(request, 'bookalo/productodetallado.html', {'loggedin': True, 'informacion_basica' : Usuario Serializado, 'productos_favoritos': Lista Favoritos,  'producto': Producto Serializado}) |
-| web(no logueado) |               | render(request, 'bookalo/productodetallado.html', {'loggedin': False,'producto': producto_serializado})                                                                          |   render(request, 'bookalo/productodetallado.html', {'loggedin': False,'producto': 'exception_in_server'})                                                                                                               | render(request, 'bookalo/productodetallado.html', {'loggedin': True, 'informacion_basica' : usuario serializado , 'productos_favoritos': productos_favoritos,                                 |
-
-- informacion_basica: [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
-- productos_favoritos: [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
-- producto: [ProductSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
-
 
 ## Parámetros de la petición
-### Body:
-- Clave: 'token', descripción: Token temporal de sesión dado por el servicio de autenticación de Firebase Auth.
-- Clave: 'producto_pk', descripción: Clave primaria asociada a un producto.
-### Meta:
-- Clave: 'HTTP_APPMOVIL', descripción: Cabecera para la identificación de dispositivos móviles.
+
+| Clave | Descripción                                                                                         |   |
+|-------|-----------------------------------------------------------------------------------------------------|---|
+| token | token de acceso de sesión de Firebase. Token temporal de 1h de duración, y que autentica al usuario |   |
+| id    | Identificador de un producto almacenado                                                             |   |
+
+### Headers
+En caso de que la petición se realice desde la aplicación móvil, debe introducirse el siguiente header.
+
+| Clave | Descripción |
+| ----- | ----------- |
+| appmovil | Header HTTP con valor 'true', limitado al uso por la aplicación móvil, para que el servidor pueda saber el formato en el que tiene que retornar la información. |
 
 
 ## Valores de retorno de la petición
 ### Error 404 
-En caso de no encontrar el producto no se haya encontrado y sea de móvil. En caso de web, devuelve un render a productodetallado con los siguientes datos:
+#### Movil
+En caso de no encontrar el producto no se haya encontrado y sea de móvil. 
+```
+Response(status=status.HTTP_404_NOT_FOUND)
+``` 
+#### Web
+En caso de web, devuelve un render a productodetallado con los siguientes datos:
 - Si el usuario está logueado.
+```
+render(request, 'bookalo/productodetallado.html', {'loggedin': True, 'informacion_basica' : UserProfileSerializer(user).data, 'productos_favoritos':serializer_favs.data,  'producto': serializer.data})
+``` 
+
 ```
 {
 'loggedin': True
@@ -40,13 +45,24 @@ En caso de no encontrar el producto no se haya encontrado y sea de móvil. En ca
 'producto': Devuelve el producto serializado. Mirar el caso 200 OK
 }
 ```
+- informacion_basica: [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
+- productos_favoritos: [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
+- producto: [ProductSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
+
+
 - Si no está logueado.
+
+```
+render(request, 'bookalo/productodetallado.html', {'loggedin': False,'producto': serializer.data})
+``` 
+
 ```
 {
 'loggedin': False
 'producto': Devuelve el producto serializado. Mirar el caso 200 OK
 }
 ```
+- producto: [ProductSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
 
 ### Error 500
 En caso de que se de un error al recuperarse los productos de la base de datos. En caso de web, devuelve un render a productodetallado con los siguientes datos:
@@ -59,6 +75,10 @@ En caso de que se de un error al recuperarse los productos de la base de datos. 
 'producto': Exception_in_server
 }
 ```
+- informacion_basica: [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
+- productos_favoritos: [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
+- producto: [ProductSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
+
 - Si no está logueado.
 ```
 {
@@ -71,11 +91,15 @@ En caso de que se de un error al recuperarse los productos de la base de datos. 
 ### 200 OK
 En caso de que la petición se haya realizado con éxito.
 En caso de móvil,se devolverá un diccionario de datos JSON con la siguiente apariencia por cada producto:
-- Petición móvil
+#### Movil
+```
+Response({'producto': serializer.data}, status=status.HTTP_200_OK)
+```
 ```
 {'producto': Devuelve un producto serializado}
 ```
-- Producto
+- producto: [ProductSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
+
 ```
 {
     "nombre":"nombre del producto", 
@@ -100,8 +124,14 @@ En caso de móvil,se devolverá un diccionario de datos JSON con la siguiente ap
             "orden_en_producto":"Orden del contenido multimedia dentro del producto"
 }
 ```
+#### Web
+
 En caso de web, devuelve un render a productodetallado con los siguientes datos:
+
 - Si el usuario está logueado.
+```
+render(request, 'bookalo/productodetallado.html', {'loggedin': True, 'informacion_basica' : UserProfileSerializer(user).data, 'productos_favoritos':serializer_favs.data,  'producto': serializer.data}) 
+```
 ```
 {
 'loggedin': True
@@ -110,10 +140,19 @@ En caso de web, devuelve un render a productodetallado con los siguientes datos:
 'producto': Devuelve el producto serializado. Mirar el caso 200 OK
 }
 ```
+- informacion_basica: [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
+- productos_favoritos: [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
+- producto: [ProductSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
+
 - Si no está logueado.
+```
+render(request, 'bookalo/productodetallado.html', {'loggedin': False, 'producto': serializer.data})
+```
 ```
 {
 'loggedin': False
 'producto': Devuelve el producto serializado. Mirar el caso 200 OK
 }
-```
+
+- producto: [ProductSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
+
