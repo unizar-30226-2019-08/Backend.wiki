@@ -117,8 +117,9 @@ Response({'productos': serializer.data}, status=status.HTTP_200_OK)
             "orden_en_producto":"Orden del contenido multimedia dentro del producto"
     }
 }
-- 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 ```
+- 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
+
 #### Web
 
 En el caso de web devolverá una respuesta como la de continuación:
