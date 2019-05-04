@@ -6,11 +6,18 @@
 ## Descripción
 Devuelve los chats asociados a un usuario con otros usuarios y productos
 ## Parámetros de la petición
-### Body (todos los parámetros se presuponen del tipo string:
+### Body
 
 | Clave      | Descripción                                                                      |
 |------------|----------------------------------------------------------------------------------|
 | token      | Token temporal de sesión dado por el servicio de autenticación de Firebase Auth. |
+
+### Headers
+En caso de que la petición se realice desde la aplicación móvil, debe introducirse el siguiente header.
+
+| Clave | Descripción |
+| ----- | ----------- |
+| appmovil | Header HTTP con valor 'true', limitado al uso por la aplicación móvil, para que el servidor pueda saber el formato en el que tiene que retornar la información. |
 
 
 ## Retorno de la petición
