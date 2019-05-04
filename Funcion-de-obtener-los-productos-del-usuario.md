@@ -113,7 +113,7 @@ Response({'productos': serializer.data}, status=status.HTTP_200_OK)
             "orden_en_producto":"Orden del contenido multimedia dentro del producto"
     }
 }
-``
+```
 #### Web
 En el caso web devolverá un render a 'enventa' con los siguientes parámetros:
 ##### Si esta logueado:
@@ -131,7 +131,7 @@ render(request, 'bookalo/enventa.html', {'loggedin': logged, 'informacion_basica
 - productos: [ProductSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
 ##### Si no está logueado:
 ```
-
+render(request, 'bookalo/enventa.html', {'loggedin': logged, 'productos': serializer.data})
 ```
 ```
 {
@@ -139,4 +139,5 @@ render(request, 'bookalo/enventa.html', {'loggedin': logged, 'informacion_basica
 'productos': Devuelve una serialización de los productos ver ProductoSerializerList
 }
 ```
+
 - productos: [ProductSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
