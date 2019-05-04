@@ -10,10 +10,10 @@ Función que devuelve todo el perfil de un usuario, incluyendo sus productos y s
 
 ## Parámetros de la petición
 ### Body:
-| Clave | Descripción                                                                                         |   |
-|-------|-----------------------------------------------------------------------------------------------------|---|
-| token | token de acceso de sesión de Firebase. Token temporal de 1h de duración, y que autentica al usuario |   |
-| uid   | Uid almacenado en la base de datos del usuario del que se quiere ver el perfil.                     |   |
+| Clave | Descripción                                                                                         |
+|-------|-----------------------------------------------------------------------------------------------------|
+| token | token de acceso de sesión de Firebase. Token temporal de 1h de duración, y que autentica al usuario |
+| uid   | Uid almacenado en la base de datos del usuario del que se quiere ver el perfil.                     |
 
 ### Headers
 En caso de que la petición se realice desde la aplicación móvil, debe introducirse el siguiente header.
