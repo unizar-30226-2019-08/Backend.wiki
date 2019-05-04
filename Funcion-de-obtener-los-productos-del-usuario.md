@@ -1,33 +1,41 @@
 # Función para encontrar los productos que sean vendidos por el usuario.
 
 ### URL: /api/get_user_products
-###  Método de petición: POST
+###  Método de petición: POST,GET
 
-|                          |    Entrada    | Salida: Error 400 - no hay token,petición incorrecta                         | Salida: Error 404  - producto no encontrado                                                                                                                            | Salida: Petición correcta - OK                                                                                                                                                                    |
-|--------------------------|:-------------:|------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                          | token         |                                                                              |                                                                                                                                                                        |                                                                                                                                                                                                   |
-|                          |               |                                                                              |                                                                                                                                                                        |                                                                                                                                                                                                   |
-| Movil                    | HTTP_APPMOVIL | Response(status=status.HTTP_400_BAD_REQUEST)                                 | Response(status=status.HTTP_404_NOT_FOUND)                                                                                                                             | Response({'productos': serializer.data}, status=status.HTTP_200_OK)                                                                                                                               |
-| Web(usuario logueado)    |               | render(request, 'bookalo/index.html', {'loggedin': False, 'productos' : []}) | render(request, 'bookalo/index.html', {'loggedin': logged, 'informacion_basica' : UserProfileSerializer , 'productos_favoritos': Productos_favoritos 'productos': []}) | render(request, 'bookalo/enventa.html', {'loggedin': logged,                          'informacion_basica' : UserProfileSerializer, 'productos_favoritos':productos_fav, 'productos': productos}) |
-| Web(usuario no logueado) |               | render(request, 'bookalo/index.html', {'loggedin': False, 'productos' : []}) | render(request, 'bookalo/index.html', {'loggedin': logged, 'productos': []})                                                                                           | render(request, 'bookalo/enventa.html', {'loggedin': logged, 'productos': productos})                                                                                                             |
-
-- informacion_basica: [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
-- productos_favoritos: [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
-- productos: [ProductSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
 
 
 ## Descripción
 Función que devuelve la lista de productos que está vendiendo el usuario en la aplicación.
 
 ## Parámetros de la petición
-### Body:
-- Clave: 'token', descripción: Token temporal de sesión dado por el servicio de autenticación de Firebase Auth.
+## Parámetros de la petición
+### Body
 
-## Valores de retorno de la petición
+| Clave | Descripción |
+| ----- | ----------- |
+| token | Token de acceso de sesión de Firebase. Token temporal de 1h de duración, y que autentica al usuario |
+
+### Headers
+En caso de que la petición se realice desde la aplicación móvil, debe introducirse el siguiente header.
+
+| Clave | Descripción |
+| ----- | ----------- |
+| appmovil | Header HTTP con valor 'true', limitado al uso por la aplicación móvil, para que el servidor pueda saber el formato en el que tiene que retornar la información. |
 
 ### Error 404
-En caso de que no se encuentre el usuario dentro de la base de datos de Firebase mediante el token recibido. En caso web devuelve los siguientes parametros:
-- Si está logueado 
+En caso de que no se encuentre el usuario dentro de la base de datos de Firebase mediante el token recibido. 
+
+#### Movil
+```
+ Response(status=status.HTTP_404_NOT_FOUND)
+```
+#### Web
+En caso web devuelve los siguientes parametros:
+##### Si está logueado 
+```
+render(request, 'bookalo/index.html', {'loggedin': logged, 'informacion_basica' : UserProfileSerializer(user).data , 'productos_favoritos':serializer_favs.data, 'productos': []})
+``` 
 ```
  {
 'loggedin': logged,
@@ -36,15 +44,29 @@ En caso de que no se encuentre el usuario dentro de la base de datos de Firebase
 , 'productos': []
 }
 ```
-- Si no esta logueado:
+##### Si no esta logueado:
+```
+render(request, 'bookalo/index.html', {'loggedin': logged, 'productos': []})
+```
+```
 {
 'loggedin': logged, 
 'productos': []
 }
+```
+
 
 ### Error 400
-En caso de que el método de petición no exista el token. En web devuelve un render a 'index' con los siguientes parámetros:
-
+En caso de que el método de petición no exista el token. 
+#### Movil
+```
+Response(status=status.HTTP_400_BAD_REQUEST)
+```
+#### Web
+En web devuelve un render a 'index' con los siguientes parámetros:
+```
+render(request, 'bookalo/index.html', {'loggedin': False, 'productos' : []})
+```
 ```
 {
 'loggedin': False, 'productos' : []
@@ -53,7 +75,12 @@ En caso de que el método de petición no exista el token. En web devuelve un re
 
 ### 200 OK
 En caso de que la petición se haya realizado con éxito.
+#### Movil
+
 En el caso móvil,se devolverá un diccionario JSON de producto irá separado por comas:
+```
+Response({'productos': serializer.data}, status=status.HTTP_200_OK)
+``` 
 ```
 {'productos': Serialización inferior}
 ```
@@ -86,19 +113,30 @@ En el caso móvil,se devolverá un diccionario JSON de producto irá separado po
             "orden_en_producto":"Orden del contenido multimedia dentro del producto"
     }
 }
-```
+``
+#### Web
 En el caso web devolverá un render a 'enventa' con los siguientes parámetros:
-- Si esta logueado:
+##### Si esta logueado:
+```
+render(request, 'bookalo/enventa.html', {'loggedin': logged, 'informacion_basica' : UserProfileSerializer(user).data , 'productos_favoritos':serializer_favs.data, 'productos': serializer.data})
+```
 ```
 {'loggedin': logged, 
 'informacion_basica' : Devuelve una serialización del usuario. Ver UserProfileSerializer, 
 'productos_favoritos': Devuelve una serialización de los productos ver ProductoSerializerList, 
 'productos': Devuelve una serialización de productos. Ver ProductoSerializer}
 ```
-- Si no está logueado:
+- informacion_basica: [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
+- productos_favoritos: [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
+- productos: [ProductSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
+##### Si no está logueado:
+```
+
+```
 ```
 {
 'loggedin': logged,
 'productos': Devuelve una serialización de los productos ver ProductoSerializerList
 }
 ```
+- productos: [ProductSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
