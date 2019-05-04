@@ -57,7 +57,7 @@ redirect('/')
 En caso de que exista el usuario asociado al token Firebase **token** y a su vez, exista un producto identificado con **idProducto** asociado a dicho usuario y se haya conseguido eliminar el producto asociado al identificador. 
 #### Movil
 ```
-Response(status=status.HTTP_401_UNAUTHORIZED)
+Response(status=status.HTTP_200_OK)
 ```
 #### Web
 En caso web redirige a la función 'get_user_products'
