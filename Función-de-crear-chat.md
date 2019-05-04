@@ -6,14 +6,6 @@
 ## Descripción
 Método que permite la creación de un chat entre dos usuarios registrados para un producto en concreto. Uno de ellos, será identificado a través del uso del token Firebase '**token**' y el otro será identificado por su identificador '**uidUsuario**'. Finalmente, el producto deberá de ser identificado a través de identificador '**idProducto**'.
 
-|       |        Entrada        | Salida: Error 400 - Error interno            | Salida: Error 404                          | Salida: OK 201                           |   |
-|-------|:---------------------:|----------------------------------------------|--------------------------------------------|------------------------------------------|---|
-|       | token                 |                                              |                                            |                                          |   |
-|       | uidUsuario,idProducto |                                              |                                            |                                          |   |
-| Movil | HTTP_APPMOVIL         | Response(status=status.HTTP_400_BAD_REQUEST) | Response(status=status.HTTP_404_NOT_FOUND) | Response(status=status.HTTP_201_CREATED) |   |
-| Web   |                       | redirect('/')                                | redirect('/')                              | redirect('/api/get_user_profile')        |   |
-|       |                       |                                              |                                            |                                          |   |
-
 ## Parámetros de la petición
 
 | Clave      | Descripción                                                                      |
