@@ -22,7 +22,7 @@ En caso de que la petición se realice desde la aplicación móvil, debe introdu
 | ----- | ----------- |
 | appmovil | Header HTTP con valor 'true', limitado al uso por la aplicación móvil, para que el servidor pueda saber el formato en el que tiene que retornar la información. |
 
-## Valores  de la petición
+## Retorno de la petición
 
 ### Token vacío
 Devuelve una respuesta a la página anterior con los siguientes parámetros:
