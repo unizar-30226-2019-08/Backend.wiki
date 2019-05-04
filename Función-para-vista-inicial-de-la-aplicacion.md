@@ -10,10 +10,10 @@ Función que devuelve la lista de productos ordenados según los likes que tenga
 
 ## Parámetros de la petición
 
-| Clave | Descripción                                                                                         |   |
-|-------|-----------------------------------------------------------------------------------------------------|---|
-| token | token de acceso de sesión de Firebase. Token temporal de 1h de duración, y que autentica al usuario |   |
-| id    | Identificador de un producto almacenado                                                             |   |
+| Clave | Descripción                                                                                         |
+|-------|-----------------------------------------------------------------------------------------------------|
+| token | token de acceso de sesión de Firebase. Token temporal de 1h de duración, y que autentica al usuario |
+| id    | Identificador de un producto almacenado                                                             |
 
 ### Headers
 En caso de que la petición se realice desde la aplicación móvil, debe introducirse el siguiente header.
