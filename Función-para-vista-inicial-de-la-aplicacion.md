@@ -66,7 +66,7 @@ render(request, 'bookalo/productodetallado.html', {'loggedin': False,'producto':
 
 ### Error 500
 En caso de que se de un error al recuperarse los productos de la base de datos. En caso de web, devuelve un render a productodetallado con los siguientes datos:
-- Si el usuario está logueado.
+##### Si el usuario está logueado.
 ```
 {
 'loggedin': True
