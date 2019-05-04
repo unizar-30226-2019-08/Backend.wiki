@@ -10,3 +10,5 @@
 * [UserProfileSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserProfileSerializer)
 * [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
 * [ValidacionEstrellaSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ValidacionEstrellaSerializer)
+* [NotificacionesSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Notificaciones-serializer)
+
