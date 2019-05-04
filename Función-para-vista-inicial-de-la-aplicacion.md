@@ -32,7 +32,7 @@ Response(status=status.HTTP_404_NOT_FOUND)
 ``` 
 #### Web
 En caso de web, devuelve un render a productodetallado con los siguientes datos:
-- Si el usuario está logueado.
+##### Si el usuario está logueado.
 ```
 render(request, 'bookalo/productodetallado.html', {'loggedin': True, 'informacion_basica' : UserProfileSerializer(user).data, 'productos_favoritos':serializer_favs.data,  'producto': serializer.data})
 ``` 
@@ -50,7 +50,7 @@ render(request, 'bookalo/productodetallado.html', {'loggedin': True, 'informacio
 - producto: [ProductSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
 
 
-- Si no está logueado.
+##### Si no está logueado.
 
 ```
 render(request, 'bookalo/productodetallado.html', {'loggedin': False,'producto': serializer.data})
@@ -79,7 +79,7 @@ En caso de que se de un error al recuperarse los productos de la base de datos. 
 - productos_favoritos: [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 - producto: [ProductSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
 
-- Si no está logueado.
+##### Si no está logueado.
 ```
 {
 'loggedin': False
@@ -128,7 +128,7 @@ Response({'producto': serializer.data}, status=status.HTTP_200_OK)
 
 En caso de web, devuelve un render a productodetallado con los siguientes datos:
 
-- Si el usuario está logueado.
+##### Si el usuario está logueado.
 ```
 render(request, 'bookalo/productodetallado.html', {'loggedin': True, 'informacion_basica' : UserProfileSerializer(user).data, 'productos_favoritos':serializer_favs.data,  'producto': serializer.data}) 
 ```
@@ -143,8 +143,7 @@ render(request, 'bookalo/productodetallado.html', {'loggedin': True, 'informacio
 - informacion_basica: [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
 - productos_favoritos: [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 - producto: [ProductSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
-
-- Si no está logueado.
+##### Si no está logueado.
 ```
 render(request, 'bookalo/productodetallado.html', {'loggedin': False, 'producto': serializer.data})
 ```
