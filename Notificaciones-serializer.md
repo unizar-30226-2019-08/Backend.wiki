@@ -7,3 +7,4 @@ Se encarga de la transformación de una notificacion a formato JSON.
 'descripcion_notificacion': Cadena de caracteres relativa a la descripcion de la notificacion
 }
 ```
+- 'usuario_pendiente': [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
