@@ -18,6 +18,8 @@ Se encarga de la transformación de un producto a formato JSON.
 'contenido_multimedia': Cadena de caracteres que designa el path a un archivo multimedia.
 }
 ```
+- 'contenido_multimedia' : [MultimediaSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-MultimediaSerializer)
+
 ## Funciones útiles
-- get_contenido_multimedia(Objeto) : Devuelve contenido multimedia asociado a un usuario.
-- get_valoracion_media_usuario(Objeto): Devuelve la valoración media del usuario que ha vendido el producto.
+- get_contenido_multimedia : Devuelve contenido multimedia asociado a un usuario.
+- get_valoracion_media_usuario: Devuelve la valoración media del usuario que ha vendido el producto.
