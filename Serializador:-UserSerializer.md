@@ -9,9 +9,11 @@ Se encarga de la transformación de un usuario a formato JSON.
 'conectado':  Designa la ultima conexión de un usuario.
 'imagen_perfil': Cadena de caracteres que designa el path a una imagen
 'media_valoraciones' Decimal que representa la media de valoraciones de un usuario
+'conectado': Contiene la hora con la ultima conexión
 }
 ```
 ## Funciones útiles
-- getConectado(usuario) : Devuelve verdad si y solo sí la última conexión fue en los últimos cinco minutos.
-- getCiudad(usario): Devuelve una cadena de texto que indica la ciudad más proxima al usuario.
+Conjunto de funciones para la definición de los campos
+- get_conectado(usuario) : Devuelve verdad si y solo sí la última conexión fue en los últimos cinco minutos.
+- get_ciudad(usario): Devuelve una cadena de texto que indica la ciudad más proxima al usuario.
 
