@@ -39,5 +39,5 @@ render(request, 'bookalo/nuevoproducto.html', {'loggedin': logged, 'informacion_
 'productos_favoritos': Serialización con los productos favoritos,
 'productos': []}
 ```
-- 'información_basica': [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
+- 'información_basica': [UserProfileSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserProfileSerializer)
 - 'productos_favoritos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
