@@ -29,7 +29,7 @@ Devuelve un render a 'chat.html' con los siguientes parámetros:
 'informacion_basica' : Usuario serializado. Ver UserProfileSerializer
 }
 ```
-- 'informacion_basica': [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
+- 'informacion_basica': [UserProfileSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserProfileSerializer)
 ### El usuario no está está logeado.
 Devuelve un render a 'chat.html' con los siguientes parámetros:
 ```
