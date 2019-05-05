@@ -3,19 +3,16 @@ Se encarga de la transformación de una lista de productos a JSON.
 ## Campos
 ```
 {
-'pk': Identificador único de usuario que viene determinado por el token Firebase
-'nombre': Cadena de caracteres que representa el nombre de un producto.
-'precio': Decimal que representa el precio asociado a un producto.
-'estado_producto : Cadena de caracteres que representa el estado de un producto
-'estado_venta': Cadena de caracteres  que define el estado de venta del producto.
-'latitud': Decimal que contiene la latitud a la que se encuentra un producto.
-'longitud': Decimal que contiene la logitud en coordenadas cartesianas a la que se encuentra un producto.
-'tipo_envio': Cadena de caracteres que contiene el tipo de envío de un producto
-'descripcion': Cadena de caracteres que contiene la descripción de un producto.
-'vendido_por': Contiene un objeto de tipo usuario serializado.
-'tiene_tags': Lista de tipo *Tag* que contiene todos los tags asociados a un producto.
-'num_likes': Entero que define el número de usuario que le han dado me gusta a un producto.
-'contenido_multimedia': Cadena de caracteres que designa el path a un archivo multimedia.
+'pk': identificador único de la lista de productos
+'le_gusta' : Contiene verdad o falso si le gusta al usuario respectivo
+'vendido_por': Serialización del usuario que ha subido el producto
+'info_producto': Serialización del producto a vender
 }
 ```
+- 'vendido_por' :  [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
+- 'info_producto' : [ProductoSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
+
+## Funciones
+- get_le_gusta() : Devuelve verdad si y solo el usuario le ha dado me gusta previemente.
+- get_info_product(): Busca el producto en la base de datos y lo devuelve como un serializador
 
