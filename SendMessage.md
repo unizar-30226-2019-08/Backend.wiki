@@ -41,3 +41,6 @@ Response(status=status.HTTP_404_NOT_FOUND)
 
 ### Salida 200 OK
 Se ha creado correctamente el mensaje
+```
+Response(status=status.HTTP_200_OK)	
+```
