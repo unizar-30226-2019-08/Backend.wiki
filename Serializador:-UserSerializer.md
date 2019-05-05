@@ -9,7 +9,6 @@ Se encarga de la transformación de un usuario a formato JSON.
 'conectado':  Designa la ultima conexión de un usuario.
 'imagen_perfil': Cadena de caracteres que designa el path a una imagen
 'media_valoraciones' Decimal que representa la media de valoraciones de un usuario
-'conectado': Contiene la hora con la ultima conexión
 }
 ```
 ## Funciones útiles
