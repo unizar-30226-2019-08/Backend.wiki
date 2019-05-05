@@ -9,5 +9,4 @@ Se encarga de la transformación de un archivo multimedia a formato JSON.
 }
 ```
 ## Funciones útiles
-- get_contenido_url(usuario) : Devuelve **contenido_url**
-
+- get_contenido_url : Devuelve la url a un producto
