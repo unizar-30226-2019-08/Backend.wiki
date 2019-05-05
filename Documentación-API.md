@@ -18,4 +18,5 @@ A continuación se presentan las distintas funciones que expone la API REST del 
 * [api/like_product](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-me-gusta-producto)
 * [api/get_chats](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-Get_chats)
 * [api/get_pending_notifications](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-GetPendingNotifications)
+* [api/send_message](https://github.com/unizar-30226-2019-08/Backend/wiki/SendMessage)
 * [/logout](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-de-logout)
