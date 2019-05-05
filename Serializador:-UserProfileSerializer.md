@@ -12,5 +12,8 @@ Se encarga de la transformación del perfil de un usuario a formato JSON.
 'productos_favoritos': Contiene una seialización de productos con los productos favoritos de un usuario.
 }
 ```
+- 'producto_del_usuario':[ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
+- med
+- 'productos_favoritos':[ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 ## Funciones útiles
 - get_productos_favoritos(Objeto): Devuelve los productos favoritos de un usuario.
