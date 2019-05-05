@@ -51,19 +51,50 @@ En caso de web manda un redirect a la raíz '/'
 ```
 redirect('/')
 ```
+### usuario no logueado
+En caso de que el usuario no se encuentre logueado
+
+#### Móvil
+Devuelve un error de tipo 401
+```
+Response(status=status.HTTP_401_UNAUTHORIZED)
+```
+ 
+#### Web
+En caso de web manda un diccionario de datos con la siguiente respuesta y parámetros:
+```
+HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'), {'loggedin': logged, 'error':'El usuario no tiene sesión iniciada'})
+```
+```
+{
+'loggedin': logged, 
+'error':'El usuario no tiene sesión iniciada'
+}
+```
 
 
 ### 201 CREATED
 En caso de que exista el usuario asociado al token Firebase **token** y a su vez, exista un producto identificado con **idProducto** asociado a dicho usuario y un segundo usuario identificado por **uidUsuario** crea una instancia de chat en la base de datos del sistema. 
 #### Móvil
-
 ```
-Response(status=status.HTTP_201_CREATED)
+Response({'chat_creado':ChatSerializer(chat).data}, status=status.HTTP_201_CREATED)
 ```
+- ChatSerializer: [ChatSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ChatSerializer)
  
 #### Web
-En web manda un redirect a 'get_user_profile'
+En web manda un diccionario de datos con la siguiente respuesta
 ```
-redirect('/api/get_user_profile')
+HttpResponseRedirect('bookalo/chat.html', {'loggedin': logged, 'informacion_basica' : UserProfileSerializer(user).data , 'productos_favoritos': serializer_favs.data, 'chat_cargado': str(chat.pk)})
 ```
-- get_user_profile: [get_user_profile](https://github.com/unizar-30226-2019-08/Backend/wiki/Funcion-para-obtener-el-perfil-de-un-usuario) 
+
+```
+{
+'loggedin': logged, 
+'informacion_basica' : Serialización del usuario identificado por el token 
+'productos_favoritos': Serialización de productos favoritos, 
+'chat_cargado': Cadena de caracteres que guarda el identificador único de chat
+}
+```
+- 'informacion_basica': [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
+- 'productos_favoritos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
+
