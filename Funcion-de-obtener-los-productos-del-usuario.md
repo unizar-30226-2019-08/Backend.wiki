@@ -8,7 +8,7 @@
 ## Descripción
 Función que devuelve la lista de productos que está vendiendo el usuario en la aplicación.
 
-## Parámetros de la petición
+
 ## Parámetros de la petición
 ### Body
 
@@ -126,7 +126,7 @@ render(request, 'bookalo/enventa.html', {'loggedin': logged, 'informacion_basica
 'productos_favoritos': Devuelve una serialización de los productos ver ProductoSerializerList, 
 'productos': Devuelve una serialización de productos. Ver ProductoSerializer}
 ```
-- informacion_basica: [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
+- informacion_basica: [UserProfileSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserProfileSerializer)
 - productos_favoritos: [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 - productos: [ProductSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
 ##### Si no está logueado:
