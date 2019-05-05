@@ -10,5 +10,6 @@ Se encarga de la transformación de un archivo multimedia a formato JSON.
 'contenido_multimedia': Cadena de caracteres que representa el contenido de un producto multimedia
 }
 ```
+- 'contenido_multimedia' : [MultimediaSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-MultimediaSerializer)
 ## Funciones útiles
 - get_contenido_multimedia(objeto) : Devuelve un objeto de tipo contenido multimedia identificado por objeto.pk
