@@ -8,5 +8,4 @@ Se encarga de la transformación de un usuario a formato JSON.
 'causa': Cadena de caracteres que designa la causa asociada a un reporte
 }
 ```
-
-
+- 'usuario_reportado': [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
