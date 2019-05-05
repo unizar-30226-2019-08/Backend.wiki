@@ -95,6 +95,6 @@ HttpResponseRedirect('bookalo/chat.html', {'loggedin': logged, 'informacion_basi
 'chat_cargado': Cadena de caracteres que guarda el identificador único de chat
 }
 ```
-- 'informacion_basica': [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
+- 'informacion_basica': [UserProfileSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserProfileSerializer)
 - 'productos_favoritos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 
