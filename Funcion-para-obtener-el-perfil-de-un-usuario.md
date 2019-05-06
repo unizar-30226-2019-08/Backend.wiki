@@ -49,7 +49,7 @@ render(request, 'bookalo/index.html', {'loggedin': False, 'error' : 'No ha inici
 'error' : 'No ha iniciado sesión'
 }
 ```
-### A fallado algo durante la ejecución 
+### Ha fallado algo durante la ejecución 
 ```
 render(request, 'bookalo/perfilusuario.html', {'loggedin': True, 'informacion_basica' : [],'productos' : [], 'valoraciones': []}
 ```
