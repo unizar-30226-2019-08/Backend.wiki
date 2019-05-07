@@ -24,4 +24,5 @@ A continuación se presentan las distintas funciones que expone la API REST del 
 * [/create_product](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-CreateProductRender)
 * [/api/get_basic_info](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-para-obtener-la-informaci%C3%B3n-b%C3%A1sica-de-un-usuario)
 * [/api/get_ratings](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-para-obtener-las-valoraciones-de-un-usuario)
+* [/api/get_messages](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-para-obtener-los-mensajes-de-un-chat)
 
