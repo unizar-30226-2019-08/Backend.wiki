@@ -15,6 +15,9 @@ Función que devuelve la lista de productos que está vendiendo el usuario en la
 | Clave | Descripción |
 | ----- | ----------- |
 | token | Token de acceso de sesión de Firebase. Token temporal de 1h de duración, y que autentica al usuario |
+| uid | UID del usuario del que se quiere hacer 'fetch' de las valoraciones. Opcional: si no está, se tratarán de coger las valoraciones del usuario que ha realizado la petición |
+| ultimo_indice | Ultimo índice que utilizó la aplicación para la paginación. Opcional: Si no se encuentra el parámetro se considera que no se utiliza paginación |
+| elementos_pagina | Número de elementos que se esperan por página de productos. Opcional: Si no se encuentra el parámetro se considera que no se utiliza paginación |
 
 ### Headers
 En caso de que la petición se realice desde la aplicación móvil, debe introducirse el siguiente header.
@@ -57,7 +60,7 @@ render(request, 'bookalo/index.html', {'loggedin': logged, 'productos': []})
 
 
 ### Error 400
-En caso de que el método de petición no exista el token. 
+En caso de que el método de petición no exista el token. En el caso de movil, se lanzará este error cuando no se encuentren ni el token ni el campo uid dentro de la petición.
 #### Movil
 ```
 Response(status=status.HTTP_400_BAD_REQUEST)
