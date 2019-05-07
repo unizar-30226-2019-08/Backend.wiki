@@ -6,7 +6,7 @@
 
 
 ## Descripción
-Función que devuelve la lista de valoraciones que han sido realizadas hacia un usuario concreto,
+Función que devuelve la lista de mensajes que han sido enviados en un chat determinado.
 
 
 ## Parámetros de la petición
