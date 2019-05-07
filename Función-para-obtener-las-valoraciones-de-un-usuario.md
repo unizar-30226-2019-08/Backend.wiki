@@ -43,5 +43,7 @@ En caso de que se encuentren las valoraciones correspondientes al usuario del qu
             'timestamp': Dato de tipo fecha que refleja la fecha en la que se hizo la valoración
             'usuario_que_valora': Usuario al cual se refiere la valoración.
             'producto_asociado': Producto al cual va dirigida la valoración.
+        },]
 }
+```
 - 'usuario_que_valora' : [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
