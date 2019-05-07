@@ -3,12 +3,13 @@ Se encarga de la transformación de un usuario a formato JSON.
 ## Campos
 ```
 {
-'uid': Identificador único de usuario que viene determinado por el token Firebase
-'nombre': Cadena de caracteres que define el nombre de un usuario,viene determinado tras el login social
-'ciudad: Cadena de caracteres que representa la ciudad en la que se ubica un usuario
-'conectado':  Designa la ultima conexión de un usuario.
-'imagen_perfil': Cadena de caracteres que designa el path a una imagen
-'media_valoraciones' Decimal que representa la media de valoraciones de un usuario
+    'uid': Identificador único de usuario que viene determinado por el token Firebase
+    'nombre': Cadena de caracteres que define el nombre de un usuario,viene determinado tras el login social
+    'ciudad: Cadena de caracteres que representa la ciudad en la que se ubica un usuario
+    'conectado':  Designa la ultima conexión de un usuario.
+    'imagen_perfil': Cadena de caracteres que designa el path a una imagen
+    'media_valoraciones': Decimal que representa la media de valoraciones de un usuario
+    'ultima_conexion': Fecha de la última conexión (u hora de la última petición realizada por este usuario) del usuario
 }
 ```
 ## Funciones útiles
