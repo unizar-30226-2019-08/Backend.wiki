@@ -1,7 +1,7 @@
 # Función que marca un producto como vendido
 
 ### URL: /api/sell_product
-###  Método de petición: POST
+### Método de petición: POST
 
 
 
@@ -24,7 +24,7 @@ En caso de que la petición se realice desde la aplicación móvil, debe introdu
 | ----- | ----------- |
 | appmovil | Header HTTP con valor 'true', limitado al uso por la aplicación móvil, para que el servidor pueda saber el formato en el que tiene que retornar la información. |
 
-##Resultados Móvil
+## Resultados Móvil
 ### Error 404
 En caso de que no se encuentre el producto que se ha especificado mediante el ID.
 
@@ -37,8 +37,8 @@ En caso de que se haya realizado una petición que no contenga alguno de los dos
 ### 200 OK
 En caso de que el producto haya sido adecuadamente marcado como vendido.
 
-##Resultados Web
-###Render a la página en la que se encontraba el usuario y error en diccionario. Posibles mensajes:
+## Resultados Web
+### Render a la página en la que se encontraba el usuario y error en diccionario. Posibles mensajes:
 * **'Es necesario que la petición tenga el ID del producto':**
     Cuando alguno de los dos parámetros requeridos no ha sido incluido en la petición.
 * **'El usuario no esta logeado o no es el dueño del producto':**
