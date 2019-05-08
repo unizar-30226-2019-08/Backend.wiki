@@ -36,30 +36,44 @@ En caso de que se encuentren los productos favoritos del usuario sin problema al
 
 ```
 {
-    "nombre":"nombre del producto", 
-    "precio":"precio del producto",
-    "estado_producto":"Estado en el que se encuentra el producto: Nuevo, Semi-nuevo, Usado, Antigüedad, Roto, Desgastado",
-    "estado_venta":"Estado en el que se encuentra la venta: En venta, Reservado, Vendido",
-    "latitud":"Latitud del producto",
-    "longitud":"Longitud del producto",
-    "tipo_envio":"Si el usuario que ha colgado el producto esta dispuestos a enviar a domicilio o no",
-    "descripcion":"Descripcion asociada al producto", 
-    "vendido_por":"Usuario que ha puesto a la venta el producto"
-    {
-            "uid":"uid_del_usuario_generado_por_firebase",
-            "nombre":"nombre_del_usuario_dado_por_firebase_o_cogido_del_email",
-            "ciudad":"ciudad_en_la_que_se_registró_o_reside_el_usuario",
-            "conectado":true o false //dependiendo si el usuario se ha conectado en los últimos 5 minutos
-    },
-    "tiene_tags":"Los tags que tiene el producto"
-    [{
-            "nombre":"Nombre del tag"
-    }],
-    "num_likes":"Likes acumulados por el producto",
-    "contenido_multimedia":"Los contenidos multimedia que tiene el producto"
-    {
-            "contenido_url":"contenido multmedia", 
-            "orden_en_producto":"Orden del contenido multimedia dentro del producto"
-    }
+    "productos_favoritos": [
+        {
+            "pk": "El id del producto",
+            "le_gusta": "true o false en base a si le gusta el producto al usuario o no",
+            "vendido_por": {
+                "uid": "UID de Firebase del usuario",
+                "nombre": "Nombre del usuario dentro del sistema",
+                "ciudad": "Ciudad en la que se encuentra el usuario o en la que se registro",
+                "conectado": "Si el usuario ha realizado alguna peticion al servidor en los ultimos cinco minutos",
+                "imagen_perfil": "Enlace a la imagen de perfil del usuario",
+                "media_valoraciones": "Media de valoraciones del usuario. -1 si no tiene",
+                "ultima_conexion": "Fecha y hora de la ultima conexion del usuario"
+            },
+            "info_producto": {
+                "pk": "ID del producto",
+                "nombre": "Nombre que el usuario asigno al producto",
+                "precio": "Numero decimal de hasta dos digitos decimales que indica el precio del producto",
+                "estado_producto": "Tres valores posibles: EleccionEstadoProducto.Nuevo, EleccionEstadoProducto.Seminuevo y EleccionEstadoProducto.Usado",
+                "estado_venta": "Indica si el producto esta a la venta o no",
+                "valoracion_media_usuario": "Valor medio de las valoraciones que ha recibido el usuario",
+                "latitud": "Latitud geografica en la que fue creada el producto",
+                "longitud": "Longitud geografica en la que fue creada el producto",
+                "tipo_envio": "Indica si el vendedor envia a domicilio o no",
+                "descripcion": "Descripcion del producto",
+                "tiene_tags": [
+                    {
+                        "nombre": "Nombre que recibio la tag al crearse"
+                    },
+                ],
+                "num_likes": "Numero de likes que tiene el producto",
+                "contenido_multimedia": [
+                    {
+                        "contenido_url": "URL relativa del contenido multimedia asociado"
+                    }
+                ],
+                "isbn": "ISBN del producto si procede, si no es una cadena vacia"
+            }
+        }
+    ]
 }
 ```
