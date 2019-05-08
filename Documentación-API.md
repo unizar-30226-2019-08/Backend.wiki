@@ -26,3 +26,4 @@ A continuación se presentan las distintas funciones que expone la API REST del 
 * [api/get_ratings](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-para-obtener-las-valoraciones-de-un-usuario)
 * [api/get_messages](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-para-obtener-los-mensajes-de-un-chat)
 * [api/get_tags](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-obtenci%C3%B3n-tags-del-sistema)
+* [api/sell_product](https://github.com/unizar-30226-2019-08/Backend/wiki/Marcar-producto-como-vendido)
