@@ -30,6 +30,6 @@ A continuación se presentan las distintas funciones que expone la API REST del 
 * [api/get_favorites](https://github.com/unizar-30226-2019-08/Backend/wiki/Obtener-productos-favoritos-del-usuario)
 * [api/marcar_vendido](https://github.com/unizar-30226-2019-08/Backend/wiki/Funcion:-Vender_producto)
 * [api/edit_product_render]
-* [api/edit_product]
+* [api/edit_product](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-para-editar-un-producto)
 
 
