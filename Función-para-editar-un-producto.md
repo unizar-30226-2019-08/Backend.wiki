@@ -10,10 +10,6 @@ Función que recoge todos los valores que se quieren editar del producto, y lo e
 
 
 ## Parámetros de la petición
-### Body
-
-| Clave | Descripción |
-| ----- | ----------- |
 ### Body:
 | Clave           | Descripción                                                                                         |   |
 |-----------------|-----------------------------------------------------------------------------------------------------|---|
