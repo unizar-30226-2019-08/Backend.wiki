@@ -33,21 +33,26 @@ En caso de que la petición se realice desde la aplicación móvil, debe introdu
 | appmovil | Header HTTP con valor 'true', limitado al uso por la aplicación móvil, para que el servidor pueda saber el formato en el que tiene que retornar la información. |
 
 ## Resultados Móvil
+
+### Error 400
+En caso de que se haya realizado una petición que no contenga alguno de parámetros necesarios, o esté alguno mal introducido.
+
 ### Error 404
 En caso de que no se encuentre el producto que se ha especificado mediante el ID, o el usuario que lo quiere modificar.
 
 ### Error 500
 En caso de que haya habido error interno a la hora de crear un producto.
 
-### Error 400
-En caso de que se haya realizado una petición que no contenga alguno de parámetros necesarios, o esté alguno mal introducido.
-
 ### 200 OK
 En caso de que el producto haya sido correctamente editado.
 
 ## Resultados Web
-### redirect('/api/get_user_products')
+```
+redirect('/api/get_user_products')
+```
 En caso de que el producto haya sido correctamente editado.
 
-### redirect('/')
+```
+redirect('/')
+```
 En caso de que se haya producido algún error.
