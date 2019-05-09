@@ -34,15 +34,20 @@ En caso de que la petición se realice desde la aplicación móvil, debe introdu
 
 ## Resultados Móvil
 ### Error 404
-En caso de que no se encuentre el producto que se ha especificado mediante el ID.
+En caso de que no se encuentre el producto que se ha especificado mediante el ID, o el usuario que lo quiere modificar.
 
-### Error 401
-En caso de que el usuario que ha realizado la petición no sea el usuario que creó el producto.
+### Error 500
+En caso de que haya habido error interno a la hora de crear un producto.
 
 ### Error 400
-En caso de que se haya realizado una petición que no contenga alguno de los dos parámetros necesarios.
+En caso de que se haya realizado una petición que no contenga alguno de parámetros necesarios, o esté alguno mal introducido.
 
 ### 200 OK
-En caso de que el producto haya sido adecuadamente marcado como vendido.
+En caso de que el producto haya sido correctamente editado.
 
 ## Resultados Web
+### redirect('/api/get_user_products')
+En caso de que el producto haya sido correctamente editado.
+
+### redirect('/')
+En caso de que se haya producido algún error.
