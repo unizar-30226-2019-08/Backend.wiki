@@ -10,31 +10,24 @@ Función que recoge el producto que se quiere editar, y renderiza el html de edi
 
 
 ## Parámetros de la petición
+### Parámetros
+
+| Clave | Descripción |
+| ----- | ----------- |
+| id_producto| ID único del producto que se quiere editar |
+
 ### Body
 
 | Clave | Descripción |
 | ----- | ----------- |
 | token | Token de acceso de sesión de Firebase. Token temporal de 1h de duración, y que autentica al usuario |
-| id_producto| ID único del producto que se quiere marcar como vendido |
-
-### Headers
-En caso de que la petición se realice desde la aplicación móvil, debe introducirse el siguiente header.
-
-| Clave | Descripción |
-| ----- | ----------- |
-| appmovil | Header HTTP con valor 'true', limitado al uso por la aplicación móvil, para que el servidor pueda saber el formato en el que tiene que retornar la información. |
-
-## Resultados Móvil
-### Error 404
-En caso de que no se encuentre el producto que se ha especificado mediante el ID.
-
-### Error 401
-En caso de que el usuario que ha realizado la petición no sea el usuario que creó el producto.
-
-### Error 400
-En caso de que se haya realizado una petición que no contenga alguno de los dos parámetros necesarios.
-
-### 200 OK
-En caso de que el producto haya sido adecuadamente marcado como vendido.
 
 ## Resultados Web
+### Render a la página para editar el producto y error en diccionario. Posibles mensajes:
+* **'El producto no es de ese usuario':**
+    Cuando el usuario no es el dueño del producto en cuestión.
+* **'El producto no se ha encontrado':**
+    Cuando el producto que se ha elegido para editar no ha sido encontrado en el sistema.
+* **'El usuario no esta logeado':**
+    Cuando el usuario no tiene sesión iniciada en Firebase o no ha sido encontrado en el sistema. También cuando el 
+    usuario no es el dueño del producto en cuestión.
