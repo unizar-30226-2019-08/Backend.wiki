@@ -14,7 +14,6 @@ Se encarga de la transformación del perfil de un usuario a formato JSON.
 }
 ```
 - 'producto_del_usuario':[ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
-- med
 - 'productos_favoritos':[ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 - 'notificaciones':[NotificacionesSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Notificaciones-serializer)
 ## Funciones útiles
