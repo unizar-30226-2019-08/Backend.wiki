@@ -65,7 +65,7 @@ Devuelve un render a la página 'perfilUsuario' con los siguientes parámetros:
 ### No se ha mandado el parámetro 'uid'
 Devuelve un render a 'perfilusuario' con sus productos favoritos en los siguientes parámetros:
 ```
-render(request, 'bookalo/perfilusuario.html', {'loggedin': True, 'informacion_basica' : UserProfileSerializer(fetch_user).data , 'productos_favoritos':serializer_favs.data, 'productos' : ProductosFavoritos(token).data , 'valoraciones': usuario_getvaloraciones(fetch_user.uid), 'coincidentUser': True })
+render(request, 'bookalo/perfilusuario.html', {'loggedin': True, 'informacion_basica' : UserProfileSerializer(fetch_user).data , 'productos_favoritos':serializer_favs.data, 'productos' : ProductosFavoritos(token).data , 'notificaciones':notif_serializer, 'valoraciones': usuario_getvaloraciones(fetch_user.uid), 'coincidentUser': True })
 ```
 
 ```
@@ -73,6 +73,7 @@ render(request, 'bookalo/perfilusuario.html', {'loggedin': True, 'informacion_ba
 'informacion_basica' : Devuelve una serialización del usuario que ha realizado la petición. Ver UserProfileSerializer , 
 'productos_favoritos': Devuelve una serialización de los productos favoritos del usuario ver ProductoSerializerList,
 'productos' : Devuelve una serialización de los productos favoritos del usuario. Ver ProductoSerializerList,
+'notificaciones' : Devuelve una serializacion de las notificaciones del usuario. Ver NotificacionSerializer
 'valoraciones': Devuelve una serialización de las valoraciones de un usuario. ValidacionEstrellaSerializer, 
 'coincidentUser': True 
 }
@@ -82,6 +83,7 @@ render(request, 'bookalo/perfilusuario.html', {'loggedin': True, 'informacion_ba
 - 'productos_favoritos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 - 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 - 'valoraciones': [ValidacionEstrellaSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ValidacionEstrellaSerializer)
+- 'notificaciones': [NotificacionSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Notificaciones-serializer)
 
 ### 200 OK
 En caso de que se hayan recuperado los datos del perfil del usuario pasado como parámetro pasado como 'uid'. Devolverá los siguientes datos:
