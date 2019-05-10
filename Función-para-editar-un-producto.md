@@ -56,19 +56,3 @@ En caso de que se haya producido algún error.
 ```
 redirect('/')
 ```
-
-En caso de que se hayan recuperado los datos del producto pasado como parámetro pasado con el nombre de 'id_producto'. Devolverá los siguientes datos:
-```
-render(request, 'bookalo/perfilusuario.html', {'loggedin': True, 'informacion_basica' : UserProfileSerializer(fetch_user2).data , 'productos_favoritos':serializer_favs.data, 'productos' : serializer.data , 'valoraciones': usuario_getvaloraciones(user_uid), 'coincidentUser': False})
-```
-```
-{'loggedin': True, 
-'informacion_basica' : Devuelve una serialización del usuario que ha realizado la petición. Ver UserProfileSerializer , 
-'productos_favoritos': Devuelve una serialización de los productos favoritos del usuario ver ProductoSerializerList,
-'productos' : Devuelve una serialización de los productos favoritos del usuario. Ver ProductoSerializerList,
-'valoraciones': Devuelve una serialización de las valoraciones de un usuario. ValidacionEstrellaSerializer, 
-'coincidentUser': True 
-}
-
-```
-No terminado
