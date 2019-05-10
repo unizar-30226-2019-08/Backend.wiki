@@ -11,5 +11,5 @@
 * [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
 * [ValidacionEstrellaSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ValidacionEstrellaSerializer)
 * [NotificacionesSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Notificaciones-serializer)
-* [MensajeSerializer]
+* [MensajeSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-MensajeSerializer)
 
