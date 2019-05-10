@@ -31,3 +31,24 @@ Función que recoge el producto que se quiere editar, y renderiza el html de edi
 * **'El usuario no esta logeado':**
     Cuando el usuario no tiene sesión iniciada en Firebase o no ha sido encontrado en el sistema. También cuando el 
     usuario no es el dueño del producto en cuestión.
+
+En caso de que se hayan recuperado los datos del producto pasado como parámetro pasado con el nombre de 'id_producto'. Devolverá los siguientes datos:
+```
+render(request, 'bookalo/edicionproducto.html', {'loggedin': logged, 
+'informacion_basica' : UserProfileSerializer(user).data , 'productos_favoritos':serializer_favs.data,
+'producto': ProductoSerializer(product).data, 'tags':serialized_tags, 'editando' : True})
+```
+```
+{'loggedin': True, 
+'informacion_basica' : Devuelve una serialización del usuario que ha realizado la petición. Ver UserProfileSerializer , 
+'productos_favoritos': Devuelve una serialización de los productos favoritos del usuario ver ProductoSerializerList,
+'producto' : Devuelve una serialización del producto a editar. Ver ProductoSerializer,
+'tags' : Devuelve los 5 tags más utilizados,
+'editando' : Devuelve un booleano que indica si se quiere editar o no,
+}
+
+```
+- 'informacion_basica' : [UserProfileSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserProfileSerializer)
+- 'productos_favoritos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
+- 'producto': [ProductoSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
+- 'tags': [TagSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-TagSerializer)
