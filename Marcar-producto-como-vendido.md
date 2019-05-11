@@ -6,7 +6,7 @@
 
 
 ## Descripción
-Función que marca el producto indicado mediante su ID como vendido, para que no se anuncie de cara al público.
+Función que marca el producto indicado mediante su ID como vendido, para que no se anuncie de cara al público. Además, crea las notificaciones para la valoración a ambos usuarios de la venta.
 
 
 ## Parámetros de la petición
@@ -15,7 +15,7 @@ Función que marca el producto indicado mediante su ID como vendido, para que no
 | Clave | Descripción |
 | ----- | ----------- |
 | token | Token de acceso de sesión de Firebase. Token temporal de 1h de duración, y que autentica al usuario |
-| id_producto| ID único del producto que se quiere marcar como vendido |
+| id_chat| ID único del chat sobre el que se realiza la venta del producto |
 
 ### Headers
 En caso de que la petición se realice desde la aplicación móvil, debe introducirse el siguiente header.
@@ -26,7 +26,7 @@ En caso de que la petición se realice desde la aplicación móvil, debe introdu
 
 ## Resultados Móvil
 ### Error 404
-En caso de que no se encuentre el producto que se ha especificado mediante el ID.
+En caso de que no se encuentre el chat que se ha especificado mediante el ID.
 
 ### Error 401
 En caso de que el usuario que ha realizado la petición no sea el usuario que creó el producto.
