@@ -1,6 +1,6 @@
 # Función para obtener los productos favoritos del usuario
 
-### URL: /api/get_messages
+### URL: /api/get_favorites
 ###  Método de petición: POST
 
 
