@@ -1,6 +1,6 @@
 # Función que encuentra y devuelve la información básica de un usuario (exclusiva de móvil).
 
-### URL: /api/get_basic_info
+### URL: /api/get_user_info
 ###  Método de petición: POST
 
 
