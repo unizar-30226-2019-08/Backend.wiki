@@ -66,7 +66,15 @@ render(request, 'bookalo/productodetallado.html', {'loggedin': False,'producto':
 
 ### Error 500
 En caso de que se de un error al recuperarse los productos de la base de datos. En caso de web, devuelve un render a productodetallado con los siguientes datos:
+#### Movil
+```
+Response(status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+```
+#### Web
 ##### Si el usuario está logueado.
+```
+render(request, 'bookalo/productodetallado.html', {'loggedin': True, 'informacion_basica' : UserProfileSerializer(user).data, 'productos_favoritos':serializer_favs.data,  'producto': 'exception_in_server'})
+```
 ```
 {
 'loggedin': True
@@ -80,6 +88,9 @@ En caso de que se de un error al recuperarse los productos de la base de datos. 
 - producto: [ProductSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
 
 ##### Si no está logueado.
+```
+render(request, 'bookalo/productodetallado.html', {'loggedin': False,'producto': 'exception_in_server'})
+```
 ```
 {
 'loggedin': False
