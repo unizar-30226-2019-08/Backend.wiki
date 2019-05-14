@@ -9,9 +9,12 @@ Función que permite el inicio de sesión y el registro de usuarios haciendo uso
 ## Parámetros de la petición
 ### Body
 
-| Clave | Descripción |
-| ----- | ----------- |
-| token | Token de acceso de sesión de Firebase. Token temporal de 1h de duración, y que autentica al usuario |
+| Clave     | Descripción                                                                      |
+|-----------|----------------------------------------------------------------------------------|
+| token     | Token temporal de sesión dado por el servicio de autenticación de Firebase Auth. |
+| latitud   | Decimal que indica la latitud a la cual se encuentra el usuario                  |
+| longitud  | Decimal que indica la longitud a la cual se encuentra el usuario                 |
+| fcm_token | Token Firebase Cloud Messaging para el posterior uso del chat                    |
 
 ### Headers
 En caso de que la petición se realice desde la aplicación móvil, debe introducirse el siguiente header.
@@ -26,42 +29,60 @@ En caso de que la petición se realice desde la aplicación móvil, debe introdu
 ### Error 401
 En caso de que el usuario este tenga prohibido el uso de su cuenta debido a un bloqueo por acumulación de reportes.
 
+#### Movil
+```
+response(retorno, status=status.HTTP_401_UNAUTHORIZED).'})
+```
+#### Web
+```
+return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'), {'error' : 'El usuario esta baneado.'})
+```
+```
+{'error' : 'El usuario esta baneado.'}
+```
+
+
 ### Error 404
 En caso de que no se haya encontrado al usuario , devuelve un response indicando error 404.
 
+#### Movil
+```
+Response(status=status.HTTP_404_NOT_FOUND)
+```
+
+#### Web
+```
+HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'), {'error' : 'El usuario no existe.'})
+```
+```
+{'error' : 'El usuario no existe.'}
+```
+
 ### Error 400
 En caso de que el método de petición no sea POST y que se trate de una petición de móvil, en caso de web devolverá como respuesta la página anterior.
+#### Movil
+```
+Response(status=status.HTTP_400_BAD_REQUEST)
+```
 
-### Error durante la verificación.
-En caso de cualquier error durante la verificación se devolverá en el caso de movil una redirección a la página anterior con el siguiente parámetro:
+#### Web
 ```
-{'error' : 'Token no recibido'}
+HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'), {'error' : 'Token no recibido.'})
 ```
-En el caso de web, se devolverá una petición de error descrita anteriormente
+```
+{'error' : 'Token no recibido.'}
+```
 
 ### 200 OK
 En caso de que el usuario ya exista en la base de datos del servidor, y sea un Login.
-Se devolverá ademas un diccionario de datos JSON con la siguiente apariencia:
+
+#### Movil
 ```
-{
-    "uid":"uid_del_usuario_generado_por_firebase",
-    "nombre":"nombre_del_usuario_dado_por_firebase_o_cogido_del_email",
-    "ciudad":"ciudad_en_la_que_se_registró_o_reside_el_usuario",
-    "conectado":true o false //dependiendo si el usuario se ha conectado en los últimos 5 minutos
-    "imagen_perfil": Contiene el path a la imagen de perfil del usuario
-    "media_valoraciones": Decimal que describe la media de valoraciones de ese usuario
-}
+esponse(retorno, status=status.HTTP_200_OK)
 ```
-### 201 CREATED
-En caso de que el usuario no existiera en la base de datos del servidor y haya sido registrado durante la ejecución de la petición.
-Se devolverá ademas un diccionario de datos JSON con la siguiente apariencia:
+
+#### Web
+Devuelve un redirect a la página index
 ```
-{
-    "uid":"uid_del_usuario_generado_por_firebase",
-    "nombre":"nombre_del_usuario_dado_por_firebase_o_cogido_del_email",
-    "ciudad":"ciudad_en_la_que_se_registró_o_reside_el_usuario",
-    "conectado":true o false //dependiendo si el usuario se ha conectado en los últimos 5 minutos
-    "imagen_perfil": Contiene el path a la imagen de perfil del usuario
-    "media_valoraciones": Decimal que describe la media de valoraciones de ese usuario
-}
+HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'), retorno)
 ```
