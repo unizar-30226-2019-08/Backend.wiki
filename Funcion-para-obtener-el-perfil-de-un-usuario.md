@@ -24,58 +24,72 @@ En caso de que la petición se realice desde la aplicación móvil, debe introdu
 
 ## Retorno de la petición
 
-### Token vacío
-Devuelve una respuesta a la página anterior con los siguientes parámetros:
+### Token vacío y uid vacio
+Devuelve una redirección al index
 
 ```
-HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'), {'loggedin': False, 'error' : 'El usuario no se ha encontrado.'})
+redirect('/')
 ```
 
-```
-{
-'loggedin': False,
-'error' : 'El usuario no se ha encontrado.'
-}
-```
 
-### El usuario no está logueado.
+### Hay token pero uid vacio
+#### El usuario no está logueado.
 Devuelve un render a la página 'index' con los siguientes parámetros.
 ```
-render(request, 'bookalo/index.html', {'loggedin': False, 'error' : 'No ha iniciado sesión'})
+render(request, 'bookalo/perfilusuario.html', {'loggedin': True, 'informacion_basica' : UserProfileSerializer(fetch_user).data, 'productos_favoritos':ProductosFavoritos(token,0,-1).data, 'productos' : ProductosFavoritos(token,0,-1).data,'notificaciones':notif_serializer, 'valoraciones': usuario_getvaloraciones(fetch_user.uid,-1,-1), 'coincidentUser': True })
 ```
 ```
 {
-'loggedin': False,
-'error' : 'No ha iniciado sesión'
+{'loggedin': True, 
+'informacion_basica' : Serialiazación de usuario,
+'productos_favoritos': De productos favoritos, 
+'productos' : Serialización de productos del usuarui, 
+'valoraciones': Serialización de valoraciones de usuario
+'coincidentUser': True 
 }
 ```
-### Ha fallado algo durante la ejecución 
+
+- 'informacion_basica' : [UserProfileSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserProfileSerializer)
+- 'productos_favoritos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
+- 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
+- 'valoraciones': [ValidacionEstrellaSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ValidacionEstrellaSerializer)
+#### Ha fallado algo durante la ejecución 
 ```
-render(request, 'bookalo/perfilusuario.html', {'loggedin': True, 'informacion_basica' : [],'productos' : [], 'valoraciones': []}
+HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'), {'loggedin': False, 'error' : 'El usuario no ha sido encontrado.'})
+
 ```
-Devuelve un render a la página 'perfilUsuario' con los siguientes parámetros:
+Devuelve un render a la página 'index' con los siguientes parámetros:
 ```
 {
 'loggedin': True, 
-'informacion_basica' : [],
-'productos' : [],
-'valoraciones': []
+'error' : 'El usuario no ha sido encontrado.
 }
 ```
-### No se ha mandado el parámetro 'uid'
-Devuelve un render a 'perfilusuario' con sus productos favoritos en los siguientes parámetros:
+#### El usuario no está logueado.
 ```
-render(request, 'bookalo/perfilusuario.html', {'loggedin': True, 'informacion_basica' : UserProfileSerializer(fetch_user).data , 'productos_favoritos':serializer_favs.data, 'productos' : ProductosFavoritos(token).data , 'notificaciones':notif_serializer, 'valoraciones': usuario_getvaloraciones(fetch_user.uid), 'coincidentUser': True })
+HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'), {'loggedin': False, 'error' : 'El usuario no tiene sesión iniciada.'})
 ```
+```
+{
+'loggedin': False, 
+'error' : 'El usuario no tiene sesión iniciada.'
+}
+```
+###  Existe uid pero no hay token
+
+#### Existe el usuario en el sistema
 
 ```
+render(request, 'bookalo/perfilusuario.html', {'loggedin': logged_in, 'informacion_basica' : UserProfileSerializer(fetch_user2).data,'productos' : serializer.data, 'valoraciones': usuario_getvaloraciones(fetch_user2.uid,-1,-1), 'coincidentUser': False})
+```
+``` 
+{
 {'loggedin': True, 
-'informacion_basica' : Devuelve una serialización del usuario que ha realizado la petición. Ver UserProfileSerializer , 
-'productos_favoritos': Devuelve una serialización de los productos favoritos del usuario ver ProductoSerializerList,
-'productos' : Devuelve una serialización de los productos favoritos del usuario. Ver ProductoSerializerList,
-'notificaciones' : Devuelve una serializacion de las notificaciones del usuario. Ver NotificacionSerializer
-'valoraciones': Devuelve una serialización de las valoraciones de un usuario. ValidacionEstrellaSerializer, 
-'coincidentUser': True 
+'informacion_basica' : Serialiazación de usuario,
+'productos_favoritos': De productos favoritos, 
+'productos' : Serialización de productos del usuarui, 
+'valoraciones': Serialización de valoraciones de usuario paginadas
+'coincidentUser': False 
 }
 ```
 
@@ -83,25 +97,49 @@ render(request, 'bookalo/perfilusuario.html', {'loggedin': True, 'informacion_ba
 - 'productos_favoritos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 - 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 - 'valoraciones': [ValidacionEstrellaSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ValidacionEstrellaSerializer)
-- 'notificaciones': [NotificacionSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Notificaciones-serializer)
+
+``` 
+#### No existe el usuario en el sistema
+```
+HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'), {'loggedin': logged_in, 'error' : 'El usuario no ha sido encontrado.'})
+```
+``` 
+{
+'loggedin': error, 
+'error' : 'El usuario no ha sido encontrado.'
+}
+``` 
+
 
 ### 200 OK
 En caso de que se hayan recuperado los datos del perfil del usuario pasado como parámetro pasado como 'uid'. Devolverá los siguientes datos:
-```
-render(request, 'bookalo/perfilusuario.html', {'loggedin': True, 'informacion_basica' : UserProfileSerializer(fetch_user2).data , 'productos_favoritos':serializer_favs.data, 'productos' : serializer.data , 'valoraciones': usuario_getvaloraciones(user_uid), 'coincidentUser': False})
-```
-```
-{'loggedin': True, 
-'informacion_basica' : Devuelve una serialización del usuario que ha realizado la petición. Ver UserProfileSerializer , 
-'productos_favoritos': Devuelve una serialización de los productos favoritos del usuario ver ProductoSerializerList,
-'productos' : Devuelve una serialización de los productos favoritos del usuario. Ver ProductoSerializerList,
-'valoraciones': Devuelve una serialización de las valoraciones de un usuario. ValidacionEstrellaSerializer, 
-'coincidentUser': True 
-}
+#### Existe el usuario en el sistema
 
+```
+return render(request, 'bookalo/perfilusuario.html', {'loggedin': logged_in, 'informacion_basica' : UserProfileSerializer(fetch_user2).data ,'productos_favoritos':serializer_favs.data, 'productos' : serializer.data , 'valoraciones': usuario_getvaloraciones(user_uid,-1,-1),'coincidentUser': False})
+```
+``` 
+{
+'loggedin': logged_in, 
+'informacion_basica' : Serialización del segundo usuario ,
+'productos_favoritos': Serialización de productos favoritos, 
+'productos' : Serialización de productosa , 
+'valoraciones': Serialización de valoraciones,
+'coincidentUser': False}
 ```
 
 - 'informacion_basica' : [UserProfileSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserProfileSerializer)
 - 'productos_favoritos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 - 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 - 'valoraciones': [ValidacionEstrellaSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ValidacionEstrellaSerializer)
+
+``` 
+#### No existe el usuario en el sistema
+```
+ HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'), {'loggedin': logged_in, 'error' : 'El usuario no ha sido encontrado.'})
+```
+``` 
+{
+'loggedin': error, 
+'error' : 'El usuario no ha sido encontrado.'
+}
