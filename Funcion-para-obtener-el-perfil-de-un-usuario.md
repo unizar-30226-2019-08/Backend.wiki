@@ -52,7 +52,8 @@ render(request, 'bookalo/perfilusuario.html', {'loggedin': True, 'informacion_ba
 - 'informacion_basica' : [UserProfileSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserProfileSerializer)
 - 'productos_favoritos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 - 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
-- 'valoraciones': [ValidacionEstrellaSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ValidacionEstrellaSerializer)
+- 'valoraciones': [ValidacionEstre
+llaSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ValidacionEstrellaSerializer)
 #### Ha fallado algo durante la ejecución 
 ```
 HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'), {'loggedin': False, 'error' : 'El usuario no ha sido encontrado.'})
@@ -66,9 +67,11 @@ Devuelve un render a la página 'index' con los siguientes parámetros:
 }
 ```
 #### El usuario no está logueado.
+
 ```
 HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'), {'loggedin': False, 'error' : 'El usuario no tiene sesión iniciada.'})
 ```
+
 ```
 {
 'loggedin': False, 
@@ -82,6 +85,7 @@ HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'), {'loggedin': False, 
 ```
 render(request, 'bookalo/perfilusuario.html', {'loggedin': logged_in, 'informacion_basica' : UserProfileSerializer(fetch_user2).data,'productos' : serializer.data, 'valoraciones': usuario_getvaloraciones(fetch_user2.uid,-1,-1), 'coincidentUser': False})
 ```
+
 ``` 
 {
 {'loggedin': True, 
@@ -97,12 +101,14 @@ render(request, 'bookalo/perfilusuario.html', {'loggedin': logged_in, 'informaci
 - 'productos_favoritos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 - 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 - 'valoraciones': [ValidacionEstrellaSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ValidacionEstrellaSerializer)
+ 
 
-``` 
 #### No existe el usuario en el sistema
+
 ```
 HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'), {'loggedin': logged_in, 'error' : 'El usuario no ha sido encontrado.'})
 ```
+
 ``` 
 {
 'loggedin': error, 
@@ -118,6 +124,7 @@ En caso de que se hayan recuperado los datos del perfil del usuario pasado como 
 ```
 return render(request, 'bookalo/perfilusuario.html', {'loggedin': logged_in, 'informacion_basica' : UserProfileSerializer(fetch_user2).data ,'productos_favoritos':serializer_favs.data, 'productos' : serializer.data , 'valoraciones': usuario_getvaloraciones(user_uid,-1,-1),'coincidentUser': False})
 ```
+
 ``` 
 {
 'loggedin': logged_in, 
@@ -133,11 +140,12 @@ return render(request, 'bookalo/perfilusuario.html', {'loggedin': logged_in, 'in
 - 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 - 'valoraciones': [ValidacionEstrellaSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ValidacionEstrellaSerializer)
 
-``` 
 #### No existe el usuario en el sistema
+
 ```
  HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'), {'loggedin': logged_in, 'error' : 'El usuario no ha sido encontrado.'})
 ```
+
 ``` 
 {
 'loggedin': error, 
