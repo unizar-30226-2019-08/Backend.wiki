@@ -9,9 +9,11 @@ Funcón que muestra la página principal del sistema mostrando la información d
 ## Parámetros de la petición
 ### Body
 
-| Clave | Descripción |
-| ----- | ----------- |
-| token | Token de acceso de sesión de Firebase. Token temporal de 1h de duración, y que autentica al usuario |
+| Clave            | Descripción                                                                      |
+|------------------|----------------------------------------------------------------------------------|
+| token            | Token temporal de sesión dado por el servicio de autenticación de Firebase Auth. |
+| ultimo_indice    | Recibe el último indice que se utilizó para la paginación.                       |
+| elementos_pagina | Numero de elementos que se desea devolver en la respuesta.                       |
 
 ### Headers
 En caso de que la petición se realice desde la aplicación móvil, debe introducirse el siguiente header.
@@ -27,7 +29,7 @@ Error interno de servidor or cualquier circunstancia durante la ejecucción de l
 #### Movil:
 
 ```
-  Response({'productos': serializer.data}, status=status.HTTP_200_OK)})
+Response(status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 ```
 - 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 
