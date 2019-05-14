@@ -84,7 +84,7 @@ Response({'productos': serializer.data}, status=status.HTTP_200_OK
 - 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 
 #### Web
-En caso de web se devolverá la siguientne información:
+En caso de web se devolverá la siguiente información:
 - Si el usuario está logueado:
 ```
 render(request, 'bookalo/index.html', {'loggedin': True, 'informacion_basica' : UserProfileSerializer(user).data, 'productos_favoritos':serializer_favs.data, 'productos': serializer.data})
@@ -93,7 +93,7 @@ render(request, 'bookalo/index.html', {'loggedin': True, 'informacion_basica' : 
 {'loggedin': True, 
 'informacion_basica' : Serialización de un usuario
 'productos_favoritos': Serialización de los productos favoritos asociados a un usuario 
-'productos': Serialización de los productos
+'productos': Serialización de los productos paginados adecuadamente
 }
 ```
 
