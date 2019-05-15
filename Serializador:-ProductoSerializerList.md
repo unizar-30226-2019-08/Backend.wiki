@@ -1,5 +1,5 @@
-# Función de serialización de una Lista de Productos
-Se encarga de la transformación de una lista de productos a JSON.
+# Función de serialización de un Producto
+Se encarga de la transformación de un producto a JSON.
 ## Campos
 ```
 {
