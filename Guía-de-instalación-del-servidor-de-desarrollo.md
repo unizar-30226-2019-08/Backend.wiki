@@ -23,9 +23,14 @@ A continuación, utilizando PIP 3, instalar los siguientes paquetes Python, en e
 * pip3 install psycopg2
 * pip3 install psycopg2-binary
 * pip3 install django-environ
+
 Para finalizar, descargar este repositorio, entrar en la carpeta bookalobackend, y ejecutar los siguientes comandos en orden:
+
 `python3 manage.py makemigrations`
+
 `python3 manage.py migrate`
+
 `python3 manage.py runserver 0.0.0.0:80`
+
 
 Con esto se pondrá en ejecución el servidor de desarrollo en la IP 'localhost:8080'
