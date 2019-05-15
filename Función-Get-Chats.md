@@ -34,7 +34,7 @@ En caso de que los chats se hayan encontrado adecuadamente. Además, existen tre
 En caso de que el campo estuviera vacío se retornará la siguiente información:
 ```
 {'chat_vendedor': [
-    {'pk': Identificador único de usuario que viene determinado por el token Firebase,
+    {'pk': Identificador único del objeto chat,
     'vendedor':  {
                   'uid': Identificador único de usuario que viene determinado por el token Firebase
                   'nombre': Cadena de caracteres que define el nombre de un usuario,viene determinado tras el login social
