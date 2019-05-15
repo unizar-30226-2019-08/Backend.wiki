@@ -13,9 +13,9 @@ Se encarga de la transformación de un producto a formato JSON.
 'longitud': Decimal que contiene la logitud en coordenadas cartesianas a la que se encuentra un producto.
 'tipo_envio': Cadena de caracteres que contiene el tipo de envío de un producto
 'descripcion': Cadena de caracteres que contiene la descripción de un producto.
-'tiene_tags': Lista de tipo tag que contiene todos los tags asociados a un producto.
+'tiene_tags': Serializador de tag, TagSerializer, que contiene todos los tags asociados a un producto.
 'num_likes': Entero que define el número de usuario que le han dado me gusta a un producto.
-'contenido_multimedia': Cadena de caracteres que designa el path a un archivo multimedia.
+'contenido_multimedia': Serializador del contenido multimedia del producto, MultimediaSerializer.
 'isbn': Cadena representando el ISBN del producto, si este es un libro.
 }
 ```
