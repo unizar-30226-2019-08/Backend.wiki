@@ -26,63 +26,57 @@ En caso de que la petición se realice desde la aplicación móvil, debe introdu
 ## Retorno de la petición
 - retorno : [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
 
-### Error 401
+
+###  Resultados Movil
+
+### Error 400
+En caso de que el método de petición no sea POST y que se trate de una petición de móvil.
+
+#### Error 401
 En caso de que el usuario este tenga prohibido el uso de su cuenta debido a un bloqueo por acumulación de reportes.
 
-#### Movil
+#### Error 404
+En caso de que no se haya encontrado al usuario , devuelve un response indicando error 404.
+
+
+### 200 OK
+En caso de que el usuario ya exista en la base de datos del servidor, y sea un Login.Devuelve una serialización de usuario.
+
 ```
-response(retorno, status=status.HTTP_401_UNAUTHORIZED).'})
+{
+'uid':  Identificador único de usuario que viene determinado por el token Firebase.
+'nombre': Cadena de caracteres que designa el nombre de un usuario.
+'imagen_perfil': Cadena de caracteres que designa el path a un archivo multimedia.
+'media_valoraciones': Decimal que represeta la valoración media de un usaurio.
+'esta_baneado': Verdad si y solo sí el usuario se encuentra baneado.
+'producto_del_usuario': Continene una serialización de los productos de un usuario.
+'productos_favoritos': Contiene una seialización de productos con los productos favoritos de un usuario.
+}
 ```
-#### Web
-```
-return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'), {'error' : 'El usuario esta baneado.'})
-```
+
+###  Resultados Web
+- **Usuario baneado**: El usuario está baneado del sistema y no se le permite el acceso. Devuelve una petición a la petición anterior con los siguientes parametros.
 ```
 {'error' : 'El usuario esta baneado.'}
 ```
-
-
-### Error 404
-En caso de que no se haya encontrado al usuario , devuelve un response indicando error 404.
-
-#### Movil
-```
-Response(status=status.HTTP_404_NOT_FOUND)
-```
-
-#### Web
-```
-HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'), {'error' : 'El usuario no existe.'})
-```
+- **Usuario no encontrado**: El usuario no ha sido encontrado en el sistema.Devuelve una petición a la página anterior con los siguientes parametros.
 ```
 {'error' : 'El usuario no existe.'}
 ```
-
-### Error 400
-En caso de que el método de petición no sea POST y que se trate de una petición de móvil, en caso de web devolverá como respuesta la página anterior.
-#### Movil
-```
-Response(status=status.HTTP_400_BAD_REQUEST)
-```
-
-#### Web
-```
-HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'), {'error' : 'Token no recibido.'})
-```
+- **Token no recibido**: Se ha enviado incorrectamente el token y no se puede iniciar sesión.
 ```
 {'error' : 'Token no recibido.'}
 ```
+- ** 200 OK ** : Devuelve una petición a la página anterior con los siguientes parámetros.Devuelve una serialización de usuario.
 
-### 200 OK
-En caso de que el usuario ya exista en la base de datos del servidor, y sea un Login.
-
-#### Movil
 ```
-esponse(retorno, status=status.HTTP_200_OK)
-```
-
-#### Web
-Devuelve un redirect a la página index
-```
-HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'), retorno)
+{
+'uid':  Identificador único de usuario que viene determinado por el token Firebase.
+'nombre': Cadena de caracteres que designa el nombre de un usuario.
+'imagen_perfil': Cadena de caracteres que designa el path a un archivo multimedia.
+'media_valoraciones': Decimal que represeta la valoración media de un usaurio.
+'esta_baneado': Verdad si y solo sí el usuario se encuentra baneado.
+'producto_del_usuario': Continene una serialización de los productos de un usuario.
+'productos_favoritos': Contiene una seialización de productos con los productos favoritos de un usuario.
+}
 ```
