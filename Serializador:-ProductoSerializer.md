@@ -1,4 +1,4 @@
-# Función de serialización de un Producto
+# Función de serialización de la información de un Producto
 Se encarga de la transformación de un producto a formato JSON.
 ## Campos
 ```
