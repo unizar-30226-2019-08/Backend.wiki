@@ -1,4 +1,4 @@
-# Función de serialización de la vadicación estrella de un producto.
+# Función de serialización de la validación estrella de un producto.
 Se encarga de la transformación de la validación estrella de un usuario a formato JSON.
 ## Campos
 
