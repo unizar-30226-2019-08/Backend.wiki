@@ -4,6 +4,7 @@ Se encarga de la transformación de una notificacion a formato JSON.
 ```
 {
 'producto': Contiene una serializacion del producto sobre el que se ha realizado la notificacion.
+'otro_usuario_compra': Contiene una serializacion del otro usuario de la venta con la que se ha producido la notificacion.
 'descripcion_notificacion': Cadena de caracteres relativa a la descripcion de la notificacion.
 }
 ```
