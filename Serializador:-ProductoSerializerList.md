@@ -14,5 +14,5 @@ Se encarga de la transformación de un producto a JSON.
 
 ## Funciones
 - get_le_gusta() : Devuelve verdad si y solo el usuario le ha dado me gusta previemente.
-- get_info_product(): Busca el producto en la base de datos y lo devuelve como un serializador
+- get_info_product(): Busca el producto en la base de datos y lo devuelve como un serializador ProductoSerializer.
 
