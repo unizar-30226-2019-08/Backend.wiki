@@ -24,24 +24,22 @@ En caso de que la petición se realice desde la aplicación móvil, debe introdu
 
 ## Retorno de la petición
 
-### Error 500 
-Error interno de servidor or cualquier circunstancia durante la ejecucción de la función.
-#### Movil:
+### Resultados Movil
 
+#### Error 500 
+Error interno de servidor or cualquier circunstancia durante la ejecucción de la función.
+
+#### 200 OK
+Devuelve una serialización de un producto
 ```
-Response(status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+{'productos': Serialización de productos}
 ```
 - 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 
+### Resultados web:
+Devuelve una petición a 'index.html' con los siguientes parámetros:
 
-#### Web
-En caso de web devuelve un render a index con los siguientes parámetros:
-
-##### Si el usuario está logueado:
-
-```
-render(request, 'bookalo/index.html', {'loggedin': True, 'informacion_basica' : UserProfileSerializer(user).data, 'productos_favoritos':serializer_favs.data, 'productos': serializer.data})
-``` 
+- **Error interno con usuario logueado en el sistema** : El sistema ha encontrado algun tipo de problema a la hora de encontrar al mostrar productos:
 
 ```
 {
@@ -55,40 +53,15 @@ render(request, 'bookalo/index.html', {'loggedin': True, 'informacion_basica' : 
 - 'productos_favoritos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 
 
-##### Si el usuario no está logueado:
-```
-render(request, 'bookalo/index.html', {'loggedin': False, 'productos': serializer.data})
-``` 
+- **Error interno con el usuario sin identificar** : El sistema ha encontrado algun tipo de problema a la hora de encontrar al mostrar productos:
 ```
 {
-'loggedin': True,  
-'productos': []
+'loggedin': False, 
+'productos': serializer.data
 }
 ```
 
-### 200 OK
-
-En caso de que el usuario ya exista en la base de datos del servidor, y sea un Login.
-
-#### Movil
-En caso móvil devolvera una respuesta con los siguientes parametros:
-```
-Response({'productos': serializer.data}, status=status.HTTP_200_OK
-```
-
-```
-{
-'productos': Serialización de productos
-}
-```
-- 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
-
-#### Web
-En caso de web se devolverá la siguiente información:
-- Si el usuario está logueado:
-```
-render(request, 'bookalo/index.html', {'loggedin': True, 'informacion_basica' : UserProfileSerializer(user).data, 'productos_favoritos':serializer_favs.data, 'productos': serializer.data})
-```
+- **200 OK con el usuario logueado en el sistema** : El sistema ha encontrado los productos asociados a él.
 ```
 {'loggedin': True, 
 'informacion_basica' : Serialización de un usuario
@@ -96,19 +69,17 @@ render(request, 'bookalo/index.html', {'loggedin': True, 'informacion_basica' : 
 'productos': Serialización de los productos paginados adecuadamente
 }
 ```
+- 'informacion basica':  [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
+- 'productos_favoritos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
+- 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 
 
-- Si el usuario no está logueado:
-
-```
-render(request, 'bookalo/index.html', {'loggedin': False, 'productos': serializer.data})
-```
-
+- **200 OK con el usuario sin identificarwn el sistema** : El sistema no ha encontrado al usuario idenficacod con el token *token*.
 ```
 {
 'loggedin': False, 
 'productos': Serialización de los productos asociados.
 }
 ```
-- 'informacion basica':  [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
-- 'productos_favoritos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
+- 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
+
