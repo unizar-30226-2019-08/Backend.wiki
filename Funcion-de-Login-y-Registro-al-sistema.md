@@ -67,7 +67,7 @@ En caso de que el usuario ya exista en la base de datos del servidor, y sea un L
 ```
 {'error' : 'Token no recibido.'}
 ```
-- **200OK** : Devuelve una petición a la página anterior con los siguientes parámetros.Devuelve una serialización de usuario.
+- **200 OK** : Devuelve una petición a la página anterior con los siguientes parámetros.Devuelve una serialización de usuario.
 
 ```
 {
