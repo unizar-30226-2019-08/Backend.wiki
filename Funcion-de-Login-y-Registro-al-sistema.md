@@ -29,7 +29,7 @@ En caso de que la petición se realice desde la aplicación móvil, debe introdu
 
 ###  Resultados Movil
 
-### Error 400
+#### Error 400
 En caso de que el método de petición no sea POST y que se trate de una petición de móvil.
 
 #### Error 401
@@ -39,7 +39,7 @@ En caso de que el usuario este tenga prohibido el uso de su cuenta debido a un b
 En caso de que no se haya encontrado al usuario , devuelve un response indicando error 404.
 
 
-### 200 OK
+#### 200 OK
 En caso de que el usuario ya exista en la base de datos del servidor, y sea un Login.Devuelve una serialización de usuario.
 
 ```
@@ -67,7 +67,7 @@ En caso de que el usuario ya exista en la base de datos del servidor, y sea un L
 ```
 {'error' : 'Token no recibido.'}
 ```
-- ** 200 OK ** : Devuelve una petición a la página anterior con los siguientes parámetros.Devuelve una serialización de usuario.
+- **200OK** : Devuelve una petición a la página anterior con los siguientes parámetros.Devuelve una serialización de usuario.
 
 ```
 {
