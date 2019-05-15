@@ -13,6 +13,6 @@ Se encarga de la transformación de la validación estrella de un usuario a form
 }
 ```
 - 'usuario_que_valora':  [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
-- 'producto_asociado': [ProductoSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
+- 'producto': [ProductoSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
 ## Funciones útiles
 - get_producto_asociado(Objeto) : Devuelve *Producto* asociado a la valoración.
