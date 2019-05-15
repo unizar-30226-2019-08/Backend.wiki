@@ -1,7 +1,7 @@
 # Función encargada de devolver los chats asociados a un usuario.
 
 ### URL: /api/get_chats
-###  Método de petición: POST
+###  Método de petición: POST, GET (web)
 
 ## Descripción
 Devuelve los chats asociados a un usuario con otros usuarios y productos
