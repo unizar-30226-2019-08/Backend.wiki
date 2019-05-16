@@ -99,4 +99,6 @@ Redireccionará al usuario a la página chat.html con el siguiente diccionario d
     'loggedin': True o False dependiendo de si el usuario está con sesión iniciada,
     'informacion_basica':informacion basica del usuario estructurada como un serializador UserSerializer (vease página de Serializadores)
     'productos_favoritos':[lista de serializadores de producto (vease página de Serializadores)]
+    'tiene_notificaciones': Booleano que indica si el usuario tiene notificaciones pendientes o no
+}
 ```
