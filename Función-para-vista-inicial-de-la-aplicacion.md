@@ -24,125 +24,32 @@ En caso de que la petición se realice desde la aplicación móvil, debe introdu
 
 
 ## Valores de retorno de la petición
-### Error 404 
-#### Movil
-En caso de no encontrar el producto no se haya encontrado y sea de móvil. 
-```
-Response(status=status.HTTP_404_NOT_FOUND)
-``` 
-#### Web
-En caso de web, devuelve un render a productodetallado con los siguientes datos:
-##### Si el usuario está logueado.
-```
-render(request, 'bookalo/productodetallado.html', {'loggedin': True, 'informacion_basica' : UserProfileSerializer(user).data, 'productos_favoritos':serializer_favs.data,  'producto': serializer.data})
-``` 
 
-```
-{
-'loggedin': True
-'informacion_basica' : Devuelve el usuario serializado. El JSON Se puede observar en el módulo serializers, UserProfilSerializer
-'productos_favoritos': Devuelve los productos favoritos serializados del usuario serializados. El JSON se puede observar en el móduglo serializers, ProductoSerializerList
-'producto': Devuelve el producto serializado. Mirar el caso 200 OK
-}
-```
-- informacion_basica: [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
-- productos_favoritos: [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
-- producto: [ProductSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
+## Resultados Móvil
 
 
-##### Si no está logueado.
 
-```
-render(request, 'bookalo/productodetallado.html', {'loggedin': False,'producto': serializer.data})
-``` 
+### Error 404
+En caso de que no se encuentre el producto que se ha especificado mediante el id.
 
-```
-{
-'loggedin': False
-'producto': Devuelve el producto serializado. Mirar el caso 200 OK
-}
-```
-- producto: [ProductSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
-
-### Error 500
-En caso de que se de un error al recuperarse los productos de la base de datos. En caso de web, devuelve un render a productodetallado con los siguientes datos:
-#### Movil
-```
-Response(status=status.HTTP_500_INTERNAL_SERVER_ERROR)
-```
-#### Web
-##### Si el usuario está logueado.
-```
-render(request, 'bookalo/productodetallado.html', {'loggedin': True, 'informacion_basica' : UserProfileSerializer(user).data, 'productos_favoritos':serializer_favs.data,  'producto': 'exception_in_server'})
-```
-```
-{
-'loggedin': True
-'informacion_basica' : Devuelve el usuario serializado. El JSON Se puede observar en el módulo serializers, UserProfilSerializer
-'productos_favoritos': Devuelve los productos favoritos serializados del usuario serializados. El JSON se puede observar en el móduglo serializers, ProductoSerializerList
-'producto': Exception_in_server
-}
-```
-- informacion_basica: [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
-- productos_favoritos: [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
-- producto: [ProductSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
-
-##### Si no está logueado.
-```
-render(request, 'bookalo/productodetallado.html', {'loggedin': False,'producto': 'exception_in_server'})
-```
-```
-{
-'loggedin': False
-'producto':Exception_in_server
-}
-```
-
+### Error 500 
+En caso de que haya habido algún error interno identificando al usuario o buscando el producto.
 
 ### 200 OK
-En caso de que la petición se haya realizado con éxito.
-En caso de móvil,se devolverá un diccionario de datos JSON con la siguiente apariencia por cada producto:
-#### Movil
-```
-Response({'producto': serializer.data}, status=status.HTTP_200_OK)
-```
+En caso de que el producto haya sido adecuadamente encontrado y el usuario se haya podido identificar.
+
 ```
 {'producto': Devuelve un producto serializado}
 ```
 - producto: [ProductSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
 
-```
-{
-    "nombre":"nombre del producto", 
-    "precio":"precio del producto",
-    "estado_producto":"Estado en el que se encuentra el producto: Nuevo, Semi-nuevo, Usado, Antigüedad, Roto, Desgastado",
-    "estado_venta":"Estado en el que se encuentra la venta: En venta, Reservado, Vendido",
-    "latitud":"Latitud del producto",
-    "longitud":"Longitud del producto",
-    "tipo_envio":"Si el usuario que ha colgado el producto esta dispuestos a enviar a domicilio o no",
-    "descripcion":"Descripcion asociada al producto", 
-    "vendido_por":"Usuario que ha puesto a la venta el producto",
-            "uid":"uid_del_usuario_generado_por_firebase",
-            "nombre":"nombre_del_usuario_dado_por_firebase_o_cogido_del_email",
-            "ciudad":"ciudad_en_la_que_se_registró_o_reside_el_usuario",
-            "conectado":true o false //dependiendo si el usuario se ha conectado en los últimos 5 minutos,
-    "tiene_tags":"Los tags que tiene el producto",
-            "nombre":"Nombre del tag",
-            "es_predeterminado":"True o False //Marca si un tag ha sido creado por los administradores de la aplicación",
-    "num_likes":"Likes acumulados por el producto",
-    "contenido_multimedia":"Los contenidos multimedia que tiene el producto",
-            "contenido_url":"contenido multmedia", 
-            "orden_en_producto":"Orden del contenido multimedia dentro del producto"
-}
-```
-#### Web
 
-En caso de web, devuelve un render a productodetallado con los siguientes datos:
+## Resultados Web
 
-##### Si el usuario está logueado.
-```
-render(request, 'bookalo/productodetallado.html', {'loggedin': True, 'informacion_basica' : UserProfileSerializer(user).data, 'productos_favoritos':serializer_favs.data,  'producto': serializer.data}) 
-```
+### Render a la página 'productodetallado.html' . Posibles mensajes:
+* **'No se ha encontrado el producto':**
+    ha habido algún problema buscando el producto. Si estaba logueado devuelve:
+  * **Si estaba logueado devuelve**:
 ```
 {
 'loggedin': True
@@ -154,15 +61,59 @@ render(request, 'bookalo/productodetallado.html', {'loggedin': True, 'informacio
 - informacion_basica: [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
 - productos_favoritos: [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 - producto: [ProductSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
-##### Si no está logueado.
+
+  * **Si no estaba logueado devuelve**:
 ```
-render(request, 'bookalo/productodetallado.html', {'loggedin': False, 'producto': serializer.data})
+{
+'loggedin': False
+'producto': 'exception_in_server'
+}
 ```
+
+* **'Error interno ':**
+    El sistema captura un evento inusual que hace que no se pueda devolver el producto.
+  * **Si estaba logueado devuelve**:
+```
+{
+'loggedin': True
+'informacion_basica' : Devuelve el usuario serializado. El JSON Se puede observar en el módulo serializers, UserProfilSerializer
+'productos_favoritos': Devuelve los productos favoritos serializados del usuario serializados. El JSON se puede observar en el móduglo serializers, ProductoSerializerList
+'producto': 'exception_in_server'
+}
+```
+- informacion_basica: [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
+- productos_favoritos: [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
+
+  * **Si no estaba logueado devuelve**:
 ```
 {
 'loggedin': False
 'producto': Devuelve el producto serializado. Mirar el caso 200 OK
 }
-
+```
 - producto: [ProductSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializer)
 
+
+* **'200 OK':**
+   No ha habido ningún problema y se ha podido obtener el producto.
+  * **Si estaba logueado devuelve**:
+```
+{
+'loggedin': True
+'informacion_basica' : Devuelve el usuario serializado. El JSON Se puede observar en el módulo serializers, UserProfilSerializer
+'productos_favoritos': Devuelve los productos favoritos serializados del usuario serializados. El JSON se puede observar en el móduglo serializers, ProductoSerializerList
+'producto': Devuelve los productos serializados , observar serializador inferior
+}
+```
+- informacion_basica: [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
+- productos_favoritos: [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
+- producto: [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
+
+  * **Si no estaba logueado devuelve**:
+```
+{
+'loggedin': False
+'producto': Devuelve el producto serializado.
+}
+```
+-producto: [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
