@@ -36,7 +36,7 @@ En caso de que se hayan recuperado los datos del producto pasado como parámetro
 ```
 render(request, 'bookalo/edicionproducto.html', {'loggedin': logged, 
 'informacion_basica' : UserProfileSerializer(user).data , 'productos_favoritos':serializer_favs.data,
-'producto': ProductoSerializer(product).data, 'tags':serialized_tags, 'editando' : True})
+'producto': ProductoSerializer(product).data, 'tags':serialized_tags, 'editando' : True,'tiene_notificaciones':tiene_notificaciones})
 ```
 ```
 {'loggedin': True, 
@@ -45,6 +45,7 @@ render(request, 'bookalo/edicionproducto.html', {'loggedin': logged,
 'producto' : Devuelve una serialización del producto a editar. Ver ProductoSerializer,
 'tags' : Devuelve los 5 tags más utilizados,
 'editando' : Devuelve un booleano que indica si se quiere editar o no,
+'tiene_notificaciones': Booleano que indica si el usuario tiene notificaciones pendientes o no
 }
 
 ```
