@@ -30,9 +30,20 @@ En caso de que la petición se realice desde la aplicación móvil, debe introdu
 ### Usuario no logueado o no hay token
 Devuelve una respuesta a la página anterior con los siguientes parámetros:
 #### Movil
-Devuelve un error 401 de no autorizacicón
+### Error 401
+El usuario no esta logeado o no esta autorizado
 ```
 Response(status=status.HTTP_401_UNAUTHORIZED)
+```
+### Error 404
+No se ha podido encontrar el usuario o no se ha podido crear la 'valoracion_estrella' correctamente.
+```
+Response(status=status.HTTP_404_NOT_FOUND)	
+```
+### Salida 200, OK
+Se ha podido crear el producto satisfactoriamente
+```
+Response(status=status.HTTP_200_OK)
 ```
 
 #### Web
@@ -52,13 +63,3 @@ render(request, 'bookalo/chat.html', {'loggedin': logged, 'informacion_basica' :
 - 'informacion_basica': [UserProfileSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserProfileSerializer)
 - 'productos_favoritos':[ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 
-### Error 404
-No se ha podido encontrar el usuario o no se ha podido crear la 'valoracion_estrella' correctamente.
-```
-Response(status=status.HTTP_404_NOT_FOUND)	
-```
-### Salida 200, OK
-Se ha podido crear el producto satisfactoriamente
-```
-Response(status=status.HTTP_200_OK)
-```
