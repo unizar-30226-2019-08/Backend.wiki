@@ -116,4 +116,4 @@ En caso de que el producto haya sido adecuadamente encontrado y el usuario se ha
 'producto': Devuelve el producto serializado.
 }
 ```
--producto: [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
+- producto: [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
