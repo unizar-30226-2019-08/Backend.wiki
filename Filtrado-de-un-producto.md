@@ -8,16 +8,18 @@ Función que devuelve la lista de productos que coinciden con la búsqueda que h
 
 ## Parámetros de la petición
 ### Body:
-| Clave               | Descripción                                                                                         |   |
-|---------------------|-----------------------------------------------------------------------------------------------------|---|
-| token               | token de acceso de sesión de Firebase. Token temporal de 1h de duración, y que autentica al usuario |   |
-| tags                | Palabras clave introducidas por el usuario para buscar los tag de un producto.                      |   |
-| latitud             | Decimal que describe la latitud a la cual se encuentra el usuario                                   |   |
-| logitud             | Decimal que describe la longitud a la cual se encuentra el usuario.                                 |   |
-| precio_minimo       | Entero que describe el precio mínimo para filtrar el producto.                                      |   |
-| precio_maximo       | Entero que describe el precio máximo para filtrar el producto.                                      |   |
-| busqueda            | String que designa el nombre a buscar.                                                              |   |
-| calificacion_minima | Decimal que describe la calificación mínima asociada al usuario que vende el producto.              |   |
+| Clave               | Descripción                                                                                         |
+|---------------------|-----------------------------------------------------------------------------------------------------|
+| token               | token de acceso de sesión de Firebase. Token temporal de 1h de duración, y que autentica al usuario |
+| tags                | Palabras clave introducidas por el usuario para buscar los tag de un producto.                      |
+| latitud             | Decimal que describe la latitud a la cual se encuentra el usuario                                   |
+| logitud             | Decimal que describe la longitud a la cual se encuentra el usuario.                                 |
+| precio_minimo       | Entero que describe el precio mínimo para filtrar el producto.                                      |
+| precio_maximo       | Entero que describe el precio máximo para filtrar el producto.                                      |
+| busqueda            | String que designa el nombre a buscar.                                                              |
+| calificacion_minima | Decimal que describe la calificación mínima asociada al usuario que vende el producto.              |
+| ultimo_indice       | Contiene el ultimo índice de paginación                                                             |
+| elementos_pagina    | Contiene el numero de elementos que se desea mostrar                                                |
 
 ### Headers
 En caso de que la petición se realice desde la aplicación móvil, debe introducirse el siguiente header.
@@ -27,112 +29,78 @@ En caso de que la petición se realice desde la aplicación móvil, debe introdu
 | appmovil | Header HTTP con valor 'true', limitado al uso por la aplicación móvil, para que el servidor pueda saber el formato en el que tiene que retornar la información. |
 
 
-### Error 500
-#### Movil
-En caso de que se de un error al filtrar producto y se trate de movil en caso de móvil devolverá un render a 'index' con las siguientes características:
-```
-Response(status=status.HTTP_500_INTERNAL_SERVER_ERROR) 
-```
 
-#### Web
-##### Si esta logueado:
-```
-render(request, 'bookalo/index.html', {'loggedin': logged, 'informacion_basica' : UserProfileSerializer(user).data , 'productos_favoritos':serializer_favs.data, 'productos': []})
-```
+###  Resultados Movil
+
+#### Error 400
+En caso de que el método de petición no sea POST o que haya habido algún problema al encontrar los diferentes campos y crear el objeto de filtrado.
+
+#### Error 500
+En caso de que haya habdo algún error interno en las funciones de filtrado o de creación del objeto que sea interno del sistema.
+
+#### 200 OK
+Devuelve un diccionario JSON con la serión de una lista de productos de la siguiente manera
 ```
 {
-'loggedin': logged, 
-'informacion_basica' : Devuelve una serialización de usuario a través de UserSerialzieProfile, '
-productos_favoritos':Devuelve una serialización con los productos favoritos del usuario. Ver ProductoSerializerList, 
-'productos': []
-}
-```
-##### No está logueado
-``` 
-render(request, 'bookalo/index.html', {'loggedin': logged, 'productos': []})
-``` 
-```
-{
-'loggedin': logged, 'productos': []
-}
-```
-### Error 400
-#### Movil
-
-En caso de que no se haya conseguid el token se devolverá la siguiente respuesta. 
-```
-Response(status=status.HTTP_400_BAD_REQUEST)
-```
-#### Web
-En caso de web devolverá un render a 'index' con los siguientes parametros:
-
-```
- render(request, 'bookalo/index.html', {'loggedin': False, 'productos': []})
-```
-
-```
-{
-'loggedin': False, 
-'productos': []
-}
-```
-
-### 200 OK
-#### Movil
-En caso de que la petición se haya realizado con éxito.
-En caso de móvil diccionario de datos JSON con la siguiente apariencia por cada producto:
-```
-Response({'productos': serializer.data}, status=status.HTTP_200_OK)
-```
-```
-{'productos': Serialización de producto inferior.
-}
-```
-```
-{
-    "nombre":"nombre del producto", 
-    "precio":"precio del producto",
-    "estado_producto":"Estado en el que se encuentra el producto: Nuevo, Semi-nuevo, Usado, Antigüedad, Roto, Desgastado",
-    "estado_venta":"Estado en el que se encuentra la venta: En venta, Reservado, Vendido",
-    "latitud":"Latitud del producto",
-    "longitud":"Longitud del producto",
-    "tipo_envio":"Si el usuario que ha colgado el producto esta dispuestos a enviar a domicilio o no",
-    "descripcion":"Descripcion asociada al producto", 
-    "vendido_por":"Usuario que ha puesto a la venta el producto"
-    {
-            "uid":"uid_del_usuario_generado_por_firebase",
-            "nombre":"nombre_del_usuario_dado_por_firebase_o_cogido_del_email",
-            "ciudad":"ciudad_en_la_que_se_registró_o_reside_el_usuario",
-            "conectado":true o false //dependiendo si el usuario se ha conectado en los últimos 5 minutos
-    },
-    "tiene_tags":"Los tags que tiene el producto"
-    [{
-            "nombre":"Nombre del tag",
-            "es_predeterminado":"True o False //Marca si un tag ha sido creado por los administradores de la aplicación"
-    }],
-    "num_likes":"Likes acumulados por el producto",
-    "contenido_multimedia":"Los contenidos multimedia que tiene el producto"
-    {
-            "contenido_url":"contenido multmedia", 
-            "orden_en_producto":"Orden del contenido multimedia dentro del producto"
-    }
+'productos': Serialización de productos
 }
 ```
 - 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 
-#### Web
 
-En el caso de web devolverá una respuesta como la de continuación:
+
+###  Resultados Web
+* **Error en la creación de la biblioteca**: Se han enviado incorrectamente los parámetros o el sistema no ha sido capaz de procesarlos.Devuelve un redirect a la página de index.
 ```
-render(request, 'bookalo/index.html', {'loggedin': logged, 'informacion_basica' : UserProfileSerializer(user).data , 'productos_favoritos':serializer_favs.data, 'productos': serializer.data})
+redirect('/')
 ```
+
+* **Ha ocurrido un error interno en el sistema**: Ha saltado una situación excepcional en el sistema
+* * Si el usuario está identificado en el sistema: Devuelve un render a 'index.html' con los siguientes parámetros:
+
 ```
-{'loggedin': logged, 
-'informacion_basica' : Devuelve una serialización del usuario que realiza la petición. Ver UserSerialzieProfile, 
-'productos_favoritos': Devuelve una serialización de productos favoritos. Ver ProductoSerializerList
-'productos': Devuelve una serialización de producto. Ver parte Superior
+{
+'loggedin': True, 
+'informacion_basica' : UserProfileSerializer(user).data , 
+'productos_favoritos': Serialización de productos, 
+'productos': []
 }
 ```
 - 'informacion_basica': [UserProfileSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserProfileSerializer)
 - 'productos_avoritos':[ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 - 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
+
+
+* * Si el usuario no está identificado en el sistema: Devuelve un render a 'index.html' con los siguientes parámetros:
+```
+{
+'loggedin': logged,
+'productos': []
+}
+```
+* **Petición correcta:** Devuelve un render a index con los siguientes 'index.html' con parámetros:
+
+* * El usario se encontraba identificado en el sistema: Petición correcta y usuario identificador devuelve un diccionario de datos con los siguientes parámetros:
+
+```
+{'loggedin': True, 
+'informacion_basica' : Devuelve una serialización del usuario que realiza la petición. Ver UserSerialzieProfile, 
+'productos_favoritos': Devuelve una serialización de productos favoritos. 
+'productos': Devuelve una serialización de producto. 
+}
+```
+- 'informacion_basica': [UserProfileSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserProfileSerializer)
+- 'productos_avoritos':[ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
+- 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
+
+
+* * El usario no se encontraba identificado en el sistema: Se ha realizado una petición a la función con un usuario que no se encontraba identificado devuelve el siguiente diccionario de datos:
+
+```
+{'loggedin': False, 
+'productos': Devuelve una serialización de producto.
+}
+```
+- 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
+
+
