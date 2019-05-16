@@ -47,6 +47,7 @@ Devuelve una petición a 'index.html' con los siguientes parámetros:
 'informacion_basica' : Serialización del usuario, 
 'productos_favoritos': Serialización de los productos favoritos del usuario. 
 'productos': []
+'tiene_notificaciones': Booleano que indica si el usuario tiene notificaciones pendientes o no.
 }
 ```
 - 'informacion basica':  [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
@@ -67,6 +68,7 @@ Devuelve una petición a 'index.html' con los siguientes parámetros:
 'informacion_basica' : Serialización de un usuario
 'productos_favoritos': Serialización de los productos favoritos asociados a un usuario 
 'productos': Serialización de los productos paginados adecuadamente
+'tiene_notificaciones': Booleano que indica si el usuario tiene notificaciones pendientes o no.
 }
 ```
 - 'informacion basica':  [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
