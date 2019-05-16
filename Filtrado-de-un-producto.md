@@ -71,7 +71,7 @@ redirect('/')
 - 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 
 
-* * Si el usuario no está identificado en el sistema: Devuelve un render a 'index.html' con los siguientes parámetros:
+* * **Si el usuario no está identificado en el sistema**: Devuelve un render a 'index.html' con los siguientes parámetros:
 ```
 {
 'loggedin': logged,
@@ -80,7 +80,7 @@ redirect('/')
 ```
 * **Petición correcta:** Devuelve un render a index con los siguientes 'index.html' con parámetros:
 
-* * **El usario se encontraba identificado en el sistema: Petición correcta y usuario identificador devuelve un diccionario de datos con los siguientes parámetros** :
+* * **El usario se encontraba identificado en el sistema**: Petición correcta y usuario identificador devuelve un diccionario de datos con los siguientes parámetros :
 
 ```
 {'loggedin': True, 
