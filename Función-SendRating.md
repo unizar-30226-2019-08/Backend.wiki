@@ -26,12 +26,10 @@ En caso de que la petición se realice desde la aplicación móvil, debe introdu
 | appmovil | Header HTTP con valor 'true', limitado al uso por la aplicación móvil, para que el servidor pueda saber el formato en el que tiene que retornar la información. |
 
 ## Retorno de la petición
-
-### Usuario no logueado o no hay token
-Devuelve una respuesta a la página anterior con los siguientes parámetros:
 #### Movil
+
 ### Error 401
-El usuario no esta logeado o no esta autorizado
+Usuario no logueado o no hay token
 ```
 Response(status=status.HTTP_401_UNAUTHORIZED)
 ```
