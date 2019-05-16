@@ -58,6 +58,7 @@ Devuelve un diccionario JSON con la serión de una lista de productos de la sigu
 'informacion_basica' : Devuelve una serialización del usuario. Ver UserProfileSerializer, 
 'productos_favoritos': Devuelve una serialización de los productos ver ProductoSerializerList, 
 'productos': []
+'tiene_notificaciones': Booleano que indica si el usuario tiene notificaciones pendientes o no
 }
 ```
 - informacion_basica: [UserProfileSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserProfileSerializer)
@@ -80,7 +81,9 @@ Devuelve un diccionario JSON con la serión de una lista de productos de la sigu
 {'loggedin': True, 
 'informacion_basica' : Devuelve una serialización del usuario. Ver UserProfileSerializer, 
 'productos_favoritos': Devuelve una serialización de los productos ver ProductoSerializerList, 
-'productos': Devuelve una serialización de productos. Ver ProductoSerializer}
+'productos': Devuelve una serialización de productos. Ver ProductoSerializer
+'tiene_notificaciones': Booleano que indica si el usuario tiene notificaciones pendientes o no
+}
 ```
 - informacion_basica: [UserProfileSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserProfileSerializer)
 - productos_favoritos: [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
