@@ -80,7 +80,7 @@ redirect('/')
 ```
 * **Petición correcta:** Devuelve un render a index con los siguientes 'index.html' con parámetros:
 
-* * El usario se encontraba identificado en el sistema: Petición correcta y usuario identificador devuelve un diccionario de datos con los siguientes parámetros:
+* * **El usario se encontraba identificado en el sistema: Petición correcta y usuario identificador devuelve un diccionario de datos con los siguientes parámetros** :
 
 ```
 {'loggedin': True, 
@@ -94,7 +94,7 @@ redirect('/')
 - 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 
 
-* * El usario no se encontraba identificado en el sistema: Se ha realizado una petición a la función con un usuario que no se encontraba identificado devuelve el siguiente diccionario de datos:
+* * **El usuario no se encontraba identificado en el sistema** : Se ha realizado una petición a la función con un usuario que no se encontraba identificado devuelve el siguiente diccionario de datos:
 
 ```
 {'loggedin': False, 
