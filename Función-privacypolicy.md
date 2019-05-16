@@ -10,4 +10,18 @@ Devuelve un render a 'privacypolicy.html'
 No requiere de parámetros
 
 ## Retorno de la petición
-Render a 'privacypolicy.html'
+Devuelve un render a 'privacypolicy.html'
+### Usuario no logueado
+```
+{
+'loggedin': False
+}
+```
+### Usuario logueado en el sistema
+```
+{
+'loggedin': logged, 
+'informacion_basica' : Serialización de usuario
+}
+- 'informacion basica':  [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
+```
