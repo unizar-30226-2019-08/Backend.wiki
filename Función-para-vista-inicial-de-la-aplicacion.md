@@ -56,6 +56,7 @@ En caso de que el producto haya sido adecuadamente encontrado y el usuario se ha
 'informacion_basica' : Devuelve el usuario serializado. El JSON Se puede observar en el módulo serializers, UserProfilSerializer
 'productos_favoritos': Devuelve los productos favoritos serializados del usuario serializados. El JSON se puede observar en el móduglo serializers, ProductoSerializerList
 'producto': Devuelve el producto serializado. Mirar el caso 200 OK
+'tiene_notificaciones': Booleano que indica si el usuario tiene notificaciones pendientes o no.
 }
 ```
 - informacion_basica: [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
@@ -79,6 +80,7 @@ En caso de que el producto haya sido adecuadamente encontrado y el usuario se ha
 'informacion_basica' : Devuelve el usuario serializado. El JSON Se puede observar en el módulo serializers, UserProfilSerializer
 'productos_favoritos': Devuelve los productos favoritos serializados del usuario serializados. El JSON se puede observar en el móduglo serializers, ProductoSerializerList
 'producto': 'exception_in_server'
+'tiene_notificaciones': Booleano que indica si el usuario tiene notificaciones pendientes o no.
 }
 ```
 - informacion_basica: [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
@@ -103,6 +105,7 @@ En caso de que el producto haya sido adecuadamente encontrado y el usuario se ha
 'informacion_basica' : Devuelve el usuario serializado. El JSON Se puede observar en el módulo serializers, UserProfilSerializer
 'productos_favoritos': Devuelve los productos favoritos serializados del usuario serializados. El JSON se puede observar en el móduglo serializers, ProductoSerializerList
 'producto': Devuelve los productos serializados , observar serializador inferior
+'tiene_notificaciones': Booleano que indica si el usuario tiene notificaciones pendientes o no.
 }
 ```
 - informacion_basica: [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
