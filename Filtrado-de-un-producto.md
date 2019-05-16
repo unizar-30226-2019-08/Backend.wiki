@@ -63,7 +63,8 @@ redirect('/')
 'loggedin': True, 
 'informacion_basica' : UserProfileSerializer(user).data , 
 'productos_favoritos': Serialización de productos, 
-'productos': []
+'productos': [],
+'tiene_notificaciones': Booleano que indica si el usuario tiene notificaciones pendientes o no
 }
 ```
 - 'informacion_basica': [UserProfileSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserProfileSerializer)
@@ -86,7 +87,8 @@ redirect('/')
 {'loggedin': True, 
 'informacion_basica' : Devuelve una serialización del usuario que realiza la petición. Ver UserSerialzieProfile, 
 'productos_favoritos': Devuelve una serialización de productos favoritos. 
-'productos': Devuelve una serialización de producto. 
+'productos': Devuelve una serialización de producto.
+'tiene_notificaciones': Booleano que indica si el usuario tiene notificaciones pendientes o no. 
 }
 ```
 - 'informacion_basica': [UserProfileSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserProfileSerializer)
