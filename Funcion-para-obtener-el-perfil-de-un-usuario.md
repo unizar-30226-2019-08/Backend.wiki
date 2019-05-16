@@ -33,7 +33,10 @@ redirect('/')
 ```
 
 ### Hay token pero uid vacio
-* El usuario está logueado.
+
+
+**El usuario está identificacado en el sistema**:
+
 Devuelve un render a la página 'perfilusuario' con los siguientes parámetros.
 
 ```
@@ -46,12 +49,14 @@ Devuelve un render a la página 'perfilusuario' con los siguientes parámetros.
 'coincidentUser': True 
 }
 ```
-- 'informacion_basica' : [UserProfileSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserProfileSerializer)
-- 'productos_favoritos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
-- 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
-- 'valoraciones': [ValidacionEstre
+  * 'informacion_basica' : [UserProfileSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserProfileSerializer)
+  * 'productos_favoritos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
+  * 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
+  * 'valoraciones': [ValidacionEstre
 llaSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ValidacionEstrellaSerializer)
-* El usuario no está logueado:
+
+**El usuario no está identificado en el sistema**: 
+
 Devuelve una respuesta  al página anterior con los siguientes parámetros.
 ``` 
 {
@@ -73,9 +78,7 @@ Devuelve una respuesta a la página anterior con los siguientes parámetros:
 
 #### Existe el usuario en el sistema
 
-```
-render(request, 'bookalo/perfilusuario.html', {'loggedin': logged_in, 'informacion_basica' : UserProfileSerializer(fetch_user2).data,'productos' : serializer.data, 'valoraciones': usuario_getvaloraciones(fetch_user2.uid,-1,-1), 'coincidentUser': False})
-```
+Se devuelve un render a 'perfilusuario.html' con los siguientes parámetros:
 
 ``` 
 {
@@ -96,9 +99,7 @@ render(request, 'bookalo/perfilusuario.html', {'loggedin': logged_in, 'informaci
 
 #### No existe el usuario en el sistema
 
-```
-HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'), {'loggedin': logged_in, 'error' : 'El usuario no ha sido encontrado.'})
-```
+Devuelve un redirect a la página anterior con los siguientes parámetros
 
 ``` 
 {
@@ -111,11 +112,7 @@ HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'), {'loggedin': logged_
 ### 200 OK
 En caso de que se hayan recuperado los datos del perfil del usuario pasado como parámetro pasado como 'uid'. Devolverá los siguientes datos:
 #### Existe el usuario en el sistema
-
-```
-return render(request, 'bookalo/perfilusuario.html', {'loggedin': logged_in, 'informacion_basica' : UserProfileSerializer(fetch_user2).data ,'productos_favoritos':serializer_favs.data, 'productos' : serializer.data , 'valoraciones': usuario_getvaloraciones(user_uid,-1,-1),'coincidentUser': False})
-```
-
+Devuelve un render a 'perfilusuario.html' con los siguientes parámetros:
 ``` 
 {
 'loggedin': logged_in, 
@@ -133,10 +130,7 @@ return render(request, 'bookalo/perfilusuario.html', {'loggedin': logged_in, 'in
 
 #### No existe el usuario en el sistema
 
-```
- HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'), {'loggedin': logged_in, 'error' : 'El usuario no ha sido encontrado.'})
-```
-
+Devuelve un redirect a la página anterior con los siguientes parámetros.
 ``` 
 {
 'loggedin': error, 
