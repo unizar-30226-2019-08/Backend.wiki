@@ -22,6 +22,7 @@ Devuelve un render a 'privacypolicy.html'
 {
 'loggedin': logged, 
 'informacion_basica' : Serialización de usuario
+'tiene_notificaciones': Booleano que indica si el usuario tiene notificaciones pendientes o no.
 }
 - 'informacion basica':  [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
 ```
