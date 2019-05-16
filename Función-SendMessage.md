@@ -86,7 +86,8 @@ Se ha creado correctamente el mensaje. Como resultado, se enviará un mensaje me
             "soy_vendedor": Indica si el usuario que ha enviado el mensaje es el vendedor o no (true o false),
             "mensaje":{
                 "texto": Texto del mensaje enviado,
-                "timestamp": Timestamp en el que se envió el mensaje
+                "timestamp": Timestamp en el que se envió el mensaje,
+                "es_mio": Booleano que indica si el mensaje es del propio usuario pero enviado desde otra de sus máquinas
             }
         }
 }
