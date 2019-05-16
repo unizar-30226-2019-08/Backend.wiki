@@ -25,17 +25,17 @@ En caso de que la petición se realice desde la aplicación móvil, debe introdu
 ## Retorno de la petición Web y Móvil
 
 
-### Token vacío y uid vacio
+### 1. Token vacío y uid vacio
 Devuelve una redirección al index
 
 ```
 redirect('/')
 ```
 
-### Hay token pero uid vacio
+### 2. Hay token pero uid vacio
 
 
-**El usuario está identificacado en el sistema**:
+2.1 **El usuario está identificacado en el sistema**:
 
 Devuelve un render a la página 'perfilusuario' con los siguientes parámetros.
 
@@ -55,7 +55,7 @@ Devuelve un render a la página 'perfilusuario' con los siguientes parámetros.
   * 'valoraciones': [ValidacionEstre
 llaSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ValidacionEstrellaSerializer)
 
-**El usuario no está identificado en el sistema**: 
+2.2 **El usuario no está identificado en el sistema**: 
 
 Devuelve una respuesta  al página anterior con los siguientes parámetros.
 ``` 
@@ -65,7 +65,7 @@ Devuelve una respuesta  al página anterior con los siguientes parámetros.
 }
 ```
 
-#### Ha fallado algo durante la ejecución 
+#### 2.3 Ha fallado algo durante la ejecución 
 Devuelve una respuesta a la página anterior con los siguientes parámetros:
 
 ```
@@ -74,9 +74,9 @@ Devuelve una respuesta a la página anterior con los siguientes parámetros:
 'error' : 'El usuario no tiene sesión iniciada.'
 }
 ```
-###  Existe uid pero no hay token
+### 3.  Existe uid pero no hay token
 
-#### Existe el usuario en el sistema
+#### 3.1 Existe el usuario en el sistema
 
 Se devuelve un render a 'perfilusuario.html' con los siguientes parámetros:
 
@@ -97,7 +97,7 @@ Se devuelve un render a 'perfilusuario.html' con los siguientes parámetros:
 - 'valoraciones': [ValidacionEstrellaSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ValidacionEstrellaSerializer)
  
 
-#### No existe el usuario en el sistema
+#### 3.2 No existe el usuario en el sistema
 
 Devuelve un redirect a la página anterior con los siguientes parámetros
 
@@ -109,9 +109,9 @@ Devuelve un redirect a la página anterior con los siguientes parámetros
 ``` 
 
 
-### 200 OK
+### 4. 200 OK
 En caso de que se hayan recuperado los datos del perfil del usuario pasado como parámetro pasado como 'uid'. Devolverá los siguientes datos:
-#### Existe el usuario en el sistema
+#### 4.1 Existe el usuario en el sistema
 Devuelve un render a 'perfilusuario.html' con los siguientes parámetros:
 ``` 
 {
@@ -128,7 +128,7 @@ Devuelve un render a 'perfilusuario.html' con los siguientes parámetros:
 - 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 - 'valoraciones': [ValidacionEstrellaSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ValidacionEstrellaSerializer)
 
-#### No existe el usuario en el sistema
+#### 4.2 No existe el usuario en el sistema
 
 Devuelve un redirect a la página anterior con los siguientes parámetros.
 ``` 
