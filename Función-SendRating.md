@@ -38,13 +38,19 @@ Response(status=status.HTTP_401_UNAUTHORIZED)
 #### Web
 Devuelve una redirección a chat.html con los siguientes parámetros:
 ```
-render(request, 'bookalo/chat.html', {'loggedin': logged})
+render(request, 'bookalo/chat.html', {'loggedin': logged, 'informacion_basica' : UserProfileSerializer(user).data , 
+			'productos_favoritos': serializer_favs.data,'tiene_notificaciones':tiene_notificaciones})
 ```
 ```
 {
-'loggedin': logged, 
+'loggedin': logged,
+'informacion_basica' : UserProfileSerializer(user).data , 
+'productos_favoritos': Serialización de productos, 
+'tiene_notificaciones': Booleano que indica si el usuario tiene notificaciones pendientes o no
 }
 ```
+- 'informacion_basica': [UserProfileSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserProfileSerializer)
+- 'productos_favoritos':[ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 
 ### Error 404
 No se ha podido encontrar el usuario o no se ha podido crear la 'valoracion_estrella' correctamente.
