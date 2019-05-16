@@ -31,13 +31,15 @@ render(request, 'bookalo/nuevoproducto.html', {'loggedin': logged, 'productos': 
 ### Usuario logueado en el sistema
 El usuario se encontraba registrado en el sistema y se ha podido devolver una respuesta correcta con sus productos favoritos.
 ```
-render(request, 'bookalo/nuevoproducto.html', {'loggedin': logged, 'informacion_basica' : UserProfileSerializer(user).data , 'productos_favoritos':serializer_favs.data,'productos': []})
+render(request, 'bookalo/nuevoproducto.html', {'loggedin': logged, 'informacion_basica' : UserProfileSerializer(user).data , 'productos_favoritos':serializer_favs.data,'productos': [],'tiene_notificaciones':tiene_notificaciones})
 ```
 ```
  {'loggedin': logged, 
 'informacion_basica' : Serialización del usuario identificado por el token , 
 'productos_favoritos': Serialización con los productos favoritos,
-'productos': []}
+'productos': []
+'tiene_notificaciones': Booleano que indica si el usuario tiene notificaciones pendientes o no
+}
 ```
 - 'información_basica': [UserProfileSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserProfileSerializer)
 - 'productos_favoritos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
