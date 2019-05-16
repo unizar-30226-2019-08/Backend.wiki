@@ -84,7 +84,7 @@ Response({'chat_creado':ChatSerializer(chat).data}, status=status.HTTP_201_CREAT
 #### Web
 En web manda un diccionario de datos con la siguiente respuesta
 ```
-HttpResponseRedirect('bookalo/chat.html', {'loggedin': logged, 'informacion_basica' : UserProfileSerializer(user).data , 'productos_favoritos': serializer_favs.data, 'chat_cargado': str(chat.pk)})
+HttpResponseRedirect('bookalo/chat.html', {'loggedin': logged, 'informacion_basica' : UserProfileSerializer(user).data , 'productos_favoritos': serializer_favs.data, 'chat_cargado': str(chat.pk), 'tiene_notificaciones': Booleano que indica si el usuario tiene notificaciones pendientes o no})
 ```
 
 ```
@@ -93,6 +93,7 @@ HttpResponseRedirect('bookalo/chat.html', {'loggedin': logged, 'informacion_basi
 'informacion_basica' : Serialización del usuario identificado por el token 
 'productos_favoritos': Serialización de productos favoritos, 
 'chat_cargado': Cadena de caracteres que guarda el identificador único de chat
+'tiene_notificaciones': Booleano que indica si el usuario tiene notificaciones pendientes o no
 }
 ```
 - 'informacion_basica': [UserProfileSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserProfileSerializer)
