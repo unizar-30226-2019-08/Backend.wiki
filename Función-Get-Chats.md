@@ -70,7 +70,8 @@ En caso de que el campo estuviera vacío se retornará la siguiente información
                   'num_likes': Entero que define el número de usuario que le han dado me gusta a un producto.
                   'contenido_multimedia': Cadena de caracteres que designa el path a un archivo multimedia.
                   'isbn': Cadena representando el ISBN del producto, si este es un libro.
-                 }}
+                 },
+    'num_pendientes': Campo dependiente del usuario que ha realizado la petición. Indica el número de mensajes nuevos sin atender del usuario en ese chat. Si el usuario está mal indicado o no coincide con ninguno de los dos participantes, será 0}
                ],
 'chat_comprador': [lista de objetos con la misma estructura que la anterior]
 }
