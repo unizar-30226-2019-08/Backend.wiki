@@ -14,15 +14,7 @@ Instalar ahora los paquetes necesarios para la base de datos PostgreSQL:
 
 A continuación, utilizando PIP 3, instalar los siguientes paquetes Python, en el orden que se indica:
 
-* pip3 install django
-* pip3 install djangorestframework
-* pip3 install python-dateutil
-* pip3 install pyrebase
-* pip3 install geopy
-* pip3 install geoip2
-* pip3 install psycopg2
-* pip3 install psycopg2-binary
-* pip3 install django-environ
+* pip3 install -r requirements.txt
 
 Para finalizar, descargar este repositorio, entrar en la carpeta bookalobackend, y ejecutar los siguientes comandos en orden:
 
