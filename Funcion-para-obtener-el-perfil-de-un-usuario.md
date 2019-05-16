@@ -35,7 +35,7 @@ redirect('/')
 ### 2. Hay token pero uid vacio
 
 
-2.1 **El usuario está identificacado en el sistema**:
+**2.1 El usuario está identificacado en el sistema**:
 
 Devuelve un render a la página 'perfilusuario' con los siguientes parámetros.
 
@@ -55,7 +55,7 @@ Devuelve un render a la página 'perfilusuario' con los siguientes parámetros.
   * 'valoraciones': [ValidacionEstre
 llaSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ValidacionEstrellaSerializer)
 
-2.2 **El usuario no está identificado en el sistema**: 
+**2.2 El usuario no está identificado en el sistema**: 
 
 Devuelve una respuesta  al página anterior con los siguientes parámetros.
 ``` 
