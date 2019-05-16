@@ -22,7 +22,8 @@ En caso de que la petición se realice desde la aplicación móvil, debe introdu
 | ----- | ----------- |
 | appmovil | Header HTTP con valor 'true', limitado al uso por la aplicación móvil, para que el servidor pueda saber el formato en el que tiene que retornar la información. |
 
-## Retorno de la petición
+## Retorno de la petición Web y Móvil
+
 
 ### Token vacío y uid vacio
 Devuelve una redirección al index
@@ -31,46 +32,36 @@ Devuelve una redirección al index
 redirect('/')
 ```
 
-
 ### Hay token pero uid vacio
-#### El usuario no está logueado.
-Devuelve un render a la página 'index' con los siguientes parámetros.
-```
-render(request, 'bookalo/perfilusuario.html', {'loggedin': True, 'informacion_basica' : UserProfileSerializer(fetch_user).data, 'productos_favoritos':ProductosFavoritos(token,0,-1).data, 'productos' : ProductosFavoritos(token,0,-1).data,'notificaciones':notif_serializer, 'valoraciones': usuario_getvaloraciones(fetch_user.uid,-1,-1), 'coincidentUser': True })
-```
+* El usuario está logueado.
+Devuelve un render a la página 'perfilusuario' con los siguientes parámetros.
+
 ```
 {
 {'loggedin': True, 
 'informacion_basica' : Serialiazación de usuario,
-'productos_favoritos': De productos favoritos, 
-'productos' : Serialización de productos del usuarui, 
+'productos_favoritos': Serialización de productos favoritos, 
+'productos' : Serialización de productos del usuario, 
 'valoraciones': Serialización de valoraciones de usuario
 'coincidentUser': True 
 }
 ```
-
 - 'informacion_basica' : [UserProfileSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserProfileSerializer)
 - 'productos_favoritos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 - 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
 - 'valoraciones': [ValidacionEstre
 llaSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ValidacionEstrellaSerializer)
-#### Ha fallado algo durante la ejecución 
-```
-HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'), {'loggedin': False, 'error' : 'El usuario no ha sido encontrado.'})
-
-```
-Devuelve un render a la página 'index' con los siguientes parámetros:
-```
+* El usuario no está logueado:
+Devuelve una respuesta  al página anterior con los siguientes parámetros.
+``` 
 {
-'loggedin': True, 
-'error' : 'El usuario no ha sido encontrado.
+'loggedin': False, 
+'error' : 'El usuario no tiene sesión iniciada.'
 }
 ```
-#### El usuario no está logueado.
 
-```
-HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'), {'loggedin': False, 'error' : 'El usuario no tiene sesión iniciada.'})
-```
+#### Ha fallado algo durante la ejecución 
+Devuelve una respuesta a la página anterior con los siguientes parámetros:
 
 ```
 {
