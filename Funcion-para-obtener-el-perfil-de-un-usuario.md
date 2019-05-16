@@ -47,6 +47,7 @@ Devuelve un render a la página 'perfilusuario' con los siguientes parámetros.
 'productos' : Serialización de productos del usuario, 
 'valoraciones': Serialización de valoraciones de usuario
 'coincidentUser': True 
+'tiene_notificaciones': Booleano que indica si el usuario tiene notificaciones pendientes o no.
 }
 ```
   * 'informacion_basica' : [UserProfileSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserProfileSerializer)
@@ -88,6 +89,7 @@ Se devuelve un render a 'perfilusuario.html' con los siguientes parámetros:
 'productos' : Serialización de productos del usuarui, 
 'valoraciones': Serialización de valoraciones de usuario paginadas
 'coincidentUser': False 
+'tiene_notificaciones': Booleano que indica si el usuario tiene notificaciones pendientes o no.
 }
 ```
 
@@ -120,7 +122,9 @@ Devuelve un render a 'perfilusuario.html' con los siguientes parámetros:
 'productos_favoritos': Serialización de productos favoritos, 
 'productos' : Serialización de productosa , 
 'valoraciones': Serialización de valoraciones,
-'coincidentUser': False}
+'coincidentUser': False
+'tiene_notificaciones': Booleano que indica si el usuario tiene notificaciones pendientes o no.
+}
 ```
 
 - 'informacion_basica' : [UserProfileSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserProfileSerializer)
