@@ -6,10 +6,13 @@ Se encarga de la transformación de un chat a formato JSON.
 'pk': Identificador único de usuario que viene determinado por el token Firebase
 'vendedor': Serializador de un usuario que indica el vendedor de un producto
 'comprador: Serializador de un usaurio que indica el comprador de un producto.
-'producto':  Serialziador de un producto que indica el producto.
+'producto':  Serializador de un producto que indica el producto.
+'num_pendientes': Entero que representa el número de mensajes pendientes de ese chat con respecto al usuario.
+'ultimo_mensaje': Serializador del último mensaje enviado en un chat.
 }
 ```
 ## Notas adicionales
 - 'comprador': [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
 - 'vendedor': [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
 - 'producto': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
+- 'ultimo_mensaje': [MensajeSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-MensajeSerializer)
