@@ -69,6 +69,9 @@ Devuelve una petición a 'index.html' con los siguientes parámetros:
 'productos_favoritos': Serialización de los productos favoritos asociados a un usuario 
 'productos': Serialización de los productos paginados adecuadamente
 'tiene_notificaciones': Booleano que indica si el usuario tiene notificaciones pendientes o no.
+'ultimo_indice_anterior': Entero que representa el último índice usado en la paginación anterior.
+'ultimo_indice_siguiente': Entero que representa el último índice a usar en la paginación siguiente.
+'tope': Booleano que indica si se ha sacado el último producto mediante paginación o no.
 }
 ```
 - 'informacion basica':  [UserSerializer](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-UserSerializer)
@@ -81,6 +84,9 @@ Devuelve una petición a 'index.html' con los siguientes parámetros:
 {
 'loggedin': False, 
 'productos': Serialización de los productos asociados.
+'ultimo_indice_anterior': Entero que representa el último índice usado en la paginación anterior.
+'ultimo_indice_siguiente': Entero que representa el último índice a usar en la paginación siguiente.
+'tope': Booleano que indica si se ha sacado el último producto mediante paginación o no.
 }
 ```
 - 'productos': [ProductoSerializerList](https://github.com/unizar-30226-2019-08/Backend/wiki/Serializador:-ProductoSerializerList)
