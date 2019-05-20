@@ -8,7 +8,7 @@ Se encarga de la transformación de un chat a formato JSON.
 'comprador: Serializador de un usaurio que indica el comprador de un producto.
 'producto':  Serializador de un producto que indica el producto.
 'num_pendientes': Entero que representa el número de mensajes pendientes de ese chat con respecto al usuario.
-'ultimo_mensaje': Serializador del último mensaje enviado en un chat.
+'ultimo_mensaje': Serializador del último mensaje enviado en un chat. Si no hay mensajes en este chat, este campo no se incluye.
 }
 ```
 ## Notas adicionales
