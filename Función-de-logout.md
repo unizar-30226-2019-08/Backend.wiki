@@ -21,7 +21,6 @@ En caso de que la petición se realice desde la aplicación móvil, debe introdu
 
 
 ## Valores de retorno de la petición
-No existe retorno para esta función.
 
 ### 200 OK
 En caso de que todo haya funcionado adecuadamente y la sesión haya quedado correctamente cerrada
