@@ -22,3 +22,14 @@ En caso de que la petición se realice desde la aplicación móvil, debe introdu
 
 ## Valores de retorno de la petición
 No existe retorno para esta función.
+
+### 200 OK
+En caso de que todo haya funcionado adecuadamente y la sesión haya quedado correctamente cerrada
+
+### 500 INTERNAL SERVER ERROR
+En caso de que algo haya ido mal al borrar el objeto temporal de Sesión. Además se retornará un diccionario JSON con el siguiente aspecto:
+```
+{
+    'error':"Something went wrong while deleting the session"
+}
+```
