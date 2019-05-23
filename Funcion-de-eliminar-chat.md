@@ -1,4 +1,4 @@
-# Función de eliminación de producto
+# Función de eliminación de chat
 
 ### URL: /api/delete_chat
 ###  Método de petición: POST
