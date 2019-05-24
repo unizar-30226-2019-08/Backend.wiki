@@ -33,4 +33,5 @@ A continuación se presentan las distintas funciones que expone la API REST del 
 * [api/edit_product](https://github.com/unizar-30226-2019-08/Backend/wiki/Funci%C3%B3n-para-editar-un-producto)
 * [api/delete_pending](https://github.com/unizar-30226-2019-08/Backend/wiki/Funcion-Delete-Pending)
 * [api/get_info_isbn](https://github.com/unizar-30226-2019-08/Backend/wiki/Funcion-para-conseguir-los-datos-de-un-libro)
+* [api/delete_chat](https://github.com/unizar-30226-2019-08/Backend/wiki/Funcion-de-eliminar-chat)
 
